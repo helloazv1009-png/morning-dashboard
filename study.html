@@ -89,10 +89,10 @@
   .sech{display:flex; align-items:center; gap:6px; font-size:12px; font-weight:850; color:var(--muted); margin:0 0 7px 3px}
   .sech .cnt{margin-left:auto; font-size:11px; font-weight:800; color:var(--a); background:var(--asoft); padding:3px 8px; border-radius:99px}
 
-  .task{display:flex; width:100%; gap:10px; align-items:flex-start; text-align:left; background:#f8fafc; border:1.5px solid #eef2f7; border-radius:15px; padding:10px 12px; margin-bottom:6px; transition:.15s}
+  .task{display:flex; width:100%; gap:10px; align-items:flex-start; justify-content:flex-start; text-align:left; background:#f8fafc; border:1.5px solid #eef2f7; border-radius:15px; padding:10px 12px; margin-bottom:6px; transition:.15s}
   .task:active{transform:scale(.985)}
   .task .box{width:22px; height:22px; border-radius:7px; border:2px solid #d6dde8; display:grid; place-items:center; font-size:12px; font-weight:900; color:transparent; flex:0 0 auto; margin-top:1px; transition:.15s}
-  .task .txt{font-size:15px; font-weight:750; line-height:1.4; letter-spacing:-.25px}
+  .task .txt{flex:1; min-width:0; text-align:left; font-size:15px; font-weight:750; line-height:1.4; letter-spacing:-.25px}
   .task.done{background:var(--asoft); border-color:transparent}
   .task.done .box{background:var(--a); border-color:var(--a); color:#fff}
   .task.done .txt{color:var(--muted); text-decoration:line-through; text-decoration-thickness:1.5px}
@@ -154,6 +154,10 @@
     .wrap{padding:12px 11px 0}
     .pstats{flex-direction:row}
     .pstat .v{font-size:15px}
+    .task{padding:9px 11px; margin-bottom:5px}
+    .task .txt{font-size:14.5px}
+    .libre{padding:10px 10px 4px}
+    .sec{margin-top:11px}
   }
 </style>
 </head>
