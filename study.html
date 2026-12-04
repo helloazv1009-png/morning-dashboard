@@ -894,7 +894,7 @@ function panelHTML(st){
     }
     if(ses){
       var arm = (pendingReset === st.id);
-      h += '<button class="mini' + (arm?' arm':'') + '" onclick="askReset(\'' + st.id + '\')">' + (arm?'초기화?':'↺') + '</button>';
+      h += '<button class="mini' + (arm?' arm':'') + '" onclick="askReset(\'' + st.id + '\')">' + (arm?'초기화?':'초기화') + '</button>';
     }
     h += '</div>';
     h += '<div class="bonus"><span class="bl">엄마 보너스</span>' +
@@ -902,7 +902,7 @@ function panelHTML(st){
          '<button class="bchip up" onclick="addBonus(\'' + st.id + '\',50)">+50P</button>' +
          '<button class="bchip down" onclick="addBonus(\'' + st.id + '\',-100)">−100P</button>' +
          '<button class="bchip" onclick="toggleBonusInput(\'' + st.id + '\')">직접</button>' +
-         (bonusVal(st.id) ? '<span class="bval">' + (bonusVal(st.id)>0?'+':'') + bonusVal(st.id) + 'P</span>' : '') +
+         (bonusVal(st.id) ? '<span class="bval">' + (bonusVal(st.id)>0?'+':(bonusVal(st.id)<0?'−':'')) + Math.abs(bonusVal(st.id)) + 'P</span>' : '') +
          '</div>';
     if(bonusInputOpen[st.id]){
       h += '<div class="binput"><input id="bp-' + st.id + '" type="number" inputmode="numeric" placeholder="예: 30 또는 -50">' +
