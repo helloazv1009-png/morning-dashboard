@@ -1,31 +1,30 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>sync probe</title>
-<style>body{font-family:monospace;padding:16px;font-size:13px;white-space:pre-wrap;line-height:1.5}</style>
+<html lang="ko"><head><meta charset="utf-8"><title>sync probe 2</title>
+<style>body{font-family:monospace;padding:14px;font-size:12.5px;white-space:pre-wrap;line-height:1.55}</style>
 </head><body>
-<h3>sync probe</h3>
+<h3>sync probe 2</h3>
 <pre id="out">running…</pre>
 <script>
 var ID='pZ0en9u-j0qAx0';
 var out=document.getElementById('out');
-function log(s){ out.textContent += '\n' + s; }
-function keys(d){ return d && d.items ? Object.keys(d.items).join(',') : '(none)'; }
-function show(label, url, opts){
+var R=Date.now();
+out.textContent='now '+new Date().toISOString();
+
+function probe(label, url, opts){
   var t0=Date.now();
-  return fetch(url, opts).then(function(r){
+  return fetch(url, opts||{cache:'no-store'}).then(function(r){
+    var h={};
+    ['cf-cache-status','age','cache-control','x-cache','date'].forEach(function(k){ h[k]=r.headers.get(k); });
     return r.text().then(function(txt){
       var d=null; try{ d=JSON.parse(txt); }catch(e){}
-      log(label+' · '+(Date.now()-t0)+'ms · status '+r.status+' · keys: '+keys(d));
-      return d;
+      out.textContent += '\n'+label+' · '+(Date.now()-t0)+'ms · '+r.status+' · keys('+(d&&d.items?Object.keys(d.items).length:'?')+') · '+JSON.stringify(h);
     });
-  }).catch(function(e){ log(label+' · FAILED '+e.message); });
+  }).catch(function(e){ out.textContent += '\n'+label+' · FAILED '+e.message; });
 }
-var R=Date.now();
-out.textContent = 'now '+new Date().toISOString();
-show('A plain+no-store', 'https://jsonstorage.com/'+ID+'?t=A'+R, {cache:'no-store'})
-.then(function(){ return show('B no-cache hdr', 'https://jsonstorage.com/'+ID+'?t=B'+R, {cache:'no-store', headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}}); })
-.then(function(){ return show('C www host', 'https://www.jsonstorage.com/'+ID+'?t=C'+R, {cache:'no-store'}); })
-.then(function(){ return show('D allorigins', 'https://api.allorigins.win/raw?url='+encodeURIComponent('https://jsonstorage.com/'+ID+'?t=D'+R), {cache:'no-store'}); })
-.then(function(){ return show('E no query', 'https://jsonstorage.com/'+ID, {cache:'no-store'}); })
-.then(function(){ log('done'); });
+probe('apex ?t=', 'https://jsonstorage.com/'+ID+'?t='+R)
+ .then(function(){ return probe('apex no-q', 'https://jsonstorage.com/'+ID); })
+ .then(function(){ return probe('www ?t=', 'https://www.jsonstorage.com/'+ID+'?t='+R); })
+ .then(function(){ return probe('brewpage', 'https://brewpage.app/api/json/aloe/VkyOlZSfI2'); })
+ .then(function(){ out.textContent += '\ndone'; });
 </script>
 </body></html>
