@@ -204,6 +204,45 @@
   }
   .plus-btn:active,.minus-btn:active{transform:scale(.94)}
 
+  /* ---------- 하루 1회 고양이 화장실 치우기 ---------- */
+  .gate{
+    display:flex; align-items:center; gap:10px; margin:2px 0 12px;
+    border-radius:16px; padding:11px 12px;
+    background:var(--card2); border:1.5px solid var(--line);
+  }
+  .gate .gemoji{font-size:23px; flex:none; line-height:1}
+  .gate .gtext{flex:1; min-width:0}
+  .gate .gtitle{font-size:13px; font-weight:850; letter-spacing:-.2px; display:flex; align-items:center; gap:5px; flex-wrap:wrap; line-height:1.25}
+  .gate .gsub{font-size:11.5px; color:var(--muted); font-weight:650; margin-top:3px; line-height:1.4}
+  .gate .gbtn{
+    flex:none; border:0; border-radius:12px; padding:9px 11px;
+    font-size:12px; font-weight:850; color:#fff; background:var(--c);
+    box-shadow:0 3px 10px color-mix(in srgb, var(--c) 30%, transparent);
+    line-height:1.2; max-width:38%;
+  }
+  .gate .gbtn:active{transform:scale(.95)}
+  .gate.open{border-color:color-mix(in srgb, var(--good) 45%, var(--line)); background:color-mix(in srgb, var(--good) 9%, var(--card2))}
+  .gate.open .gbtn{background:var(--good); box-shadow:0 3px 10px color-mix(in srgb, var(--good) 30%, transparent)}
+  .gate.locked{border-color:color-mix(in srgb, var(--warn) 48%, var(--line)); background:color-mix(in srgb, var(--warn) 9%, var(--card2))}
+  .gate.flash{animation:gateflash .55s ease 2}
+  @keyframes gateflash{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}50%{box-shadow:0 0 0 6px color-mix(in srgb, var(--warn) 32%, transparent)}}
+  .lockbadge{
+    display:inline-block; margin-left:5px; vertical-align:2px;
+    font-size:10px; font-weight:800; color:var(--warn);
+    background:color-mix(in srgb, var(--warn) 17%, transparent);
+    border-radius:6px; padding:1px 5px; letter-spacing:0;
+  }
+  .lockbadge.ok{color:var(--good); background:color-mix(in srgb, var(--good) 17%, transparent)}
+  .item.locked{opacity:.66}
+  .item.locked .plus-btn{background:var(--warn); box-shadow:none}
+  @media (max-width:360px){
+    .gate{gap:8px; padding:10px}
+    .gate .gemoji{font-size:20px}
+    .gate .gtitle{font-size:12px}
+    .gate .gsub{font-size:10.5px}
+    .gate .gbtn{font-size:11px; padding:8px 9px; max-width:42%}
+  }
+
   .addbox{margin:2px 0 12px}
   .addbox summary{
     list-style:none; cursor:pointer; font-size:12.5px; font-weight:800; color:var(--c);
@@ -339,7 +378,7 @@
   <section class="report" id="report"></section>
 </main>
 
-<footer id="foot">＋ 를 누를 때마다 횟수와 용돈이 바로 계산돼요 · 아이패드·핸드폰 어느 기기에서 눌러도 몇 초 안에 함께 바뀌어요</footer>
+<footer id="foot">＋ 를 누를 때마다 횟수와 용돈이 바로 계산돼요 · 🐱 고양이 화장실을 하루 1번 치워야 그날 다른 용돈이 열려요 · 아이패드·핸드폰 어느 기기에서 눌러도 몇 초 안에 함께 바뀌어요</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="sheet">
@@ -374,10 +413,10 @@
    * ------------------------------------------------------------------ */
   var ITEMS = [
     {id:"sleep",     name:"10시전 잠자리 들기",              amount:5000},
-    {id:"alone",     name:"혼자 잠들기",                     amount:3000, only:"r2", tag:"단희 전용"},
+    {id:"alone",     name:"혼자 잠들기",                     amount:1000, prev:{until:"2026-11", amount:3000}, only:"r2", tag:"단희 전용"},
     {id:"homework",  name:"숙제완료",                        amount:1000},
     {id:"bag",       name:"책가방 챙기기 & 필통 준비 & 준비물", amount:1000},
-    {id:"dog",       name:"후디·후추 화장실 치우기",          amount:100},
+    {id:"dog",       name:"후디·후추 화장실 치우기",          amount:100, litter:true},
     {id:"recycle",   name:"분리수거",                        amount:1000},
     {id:"shoes",     name:"신발장 정리 (하루에 한번)",        amount:300},
     {id:"room",      name:"방 청소",                         amount:500},
@@ -455,7 +494,7 @@
    *  값 저장소 (이 기기 사본) — 꺼 두어도 남아 있는 백업
    * ------------------------------------------------------------------ */
   var LS_KEY = "allowanceBoard.v1";
-  var S = { cells:{}, custom:{}, settled:{} };
+  var S = { cells:{}, custom:{}, settled:{}, days:{} };
 
   function loadLocal(){
     var raw = lsGet(LS_KEY);
@@ -487,12 +526,20 @@
           }
         }
       }
+      if(d.days && typeof d.days === "object"){
+        for(var dk in d.days){
+          var dv = d.days[dk];
+          if(dv && typeof dv === "object" && isFinite(Number(dv.n))){
+            S.days[dk] = { n: clampN(dv.n), t: Number(dv.t)||0 };
+          }
+        }
+      }
     } catch(e){}
   }
   function saveLocal(){
     try {
       lsSet(LS_KEY, JSON.stringify({
-        cells:S.cells, custom:S.custom, settled:S.settled, savedAt:Date.now()
+        cells:S.cells, custom:S.custom, settled:S.settled, days:S.days, savedAt:Date.now()
       }));
     } catch(e){}
   }
@@ -554,7 +601,10 @@
     saveLocal();
   }
 
-  function amtOf(item, kid){
+  function amtOf(item, kid, m){
+    m = m || viewMonth;
+    /* 금액이 바뀐 항목은 바뀌기 전 달까지 옛 금액을 쓴다 (11월 정산값 보존) */
+    if(item.prev && item.prev.until && m <= item.prev.until) return item.prev.amount;
     if(typeof item.amount === "number") return item.amount;
     if(item.amount && typeof item.amount[kid] === "number") return item.amount[kid];
     return 0;
@@ -567,6 +617,35 @@
     var list = itemsFor(kid);
     for(var i=0;i<list.length;i++){ if(list[i].id === id) return list[i]; }
     return null;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  하루 1회 고양이 화장실 치우기 (그날의 다른 적립을 여는 조건)
+   * ------------------------------------------------------------------ */
+  var LITTER_ID = "dog";
+  function dayStr(d){
+    d = d || new Date();
+    return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+  }
+  function dayKey(kid, day){ return (day || dayStr())+"|"+kid; }
+  function dayCount(kid, day){
+    var c = S.days[dayKey(kid, day)];
+    return c ? clampN(c.n) : 0;
+  }
+  function bumpDay(kid, delta, day){
+    var k = dayKey(kid, day);
+    var cur = S.days[k] ? clampN(S.days[k].n) : 0;
+    S.days[k] = { n: clampN(cur + Number(delta || 0)), t: nextT() };
+    saveLocal();
+  }
+  /* 이번 달(오늘) 화면에서만 잠금이 걸린다 · 지난 달 기록은 자유롭게 고칠 수 있다 */
+  function gateOn(){ return viewMonth === TODAY_M; }
+  function litterDone(kid){ return dayCount(kid) > 0; }
+  function isLocked(kid, item){
+    if(!gateOn()) return false;
+    if(amtOf(item, kid) <= 0) return false;
+    if(item.id === LITTER_ID) return false;
+    return !litterDone(kid);
   }
 
   /* ------------------------------------------------------------------ *
@@ -634,16 +713,35 @@
     $("#summary").innerHTML = html;
   }
 
+  function gateHTML(kid){
+    var done = litterDone(kid);
+    var n = dayCount(kid);
+    var badge = done ? '<span class="lockbadge ok">완료 ✓ '+n+'번</span>' : '<span class="lockbadge">먼저!</span>';
+    var sub = done ? '오늘은 치웠어요 · 다른 용돈 적립이 열려 있어요' : '아직 0번이에요 · 1번 치워야 오늘 다른 용돈이 열려요';
+    var btn = done ? '＋ 또 치움 100원' : '치웠어요 +100원';
+    return ''
+      + '<div class="gate '+(done?"open":"locked")+'" data-gate="'+kid+'">'
+      +   '<div class="gemoji">🐱</div>'
+      +   '<div class="gtext">'
+      +     '<div class="gtitle">오늘 고양이 화장실 치우기'+badge+'</div>'
+      +     '<div class="gsub" data-gsub="'+kid+'">'+sub+'</div>'
+      +   '</div>'
+      +   '<button type="button" class="gbtn" data-litter="'+kid+'" aria-label="고양이 화장실 치우기 1회 적립">'+btn+'</button>'
+      + '</div>';
+  }
+
   function rowHTML(kid, item){
     var a = amtOf(item, kid);
     var n = getCount(viewMonth, kid, item.id);
     var signed = (a > 0 ? "+" : "") + fmt(a) + "원";
     var custom = !!item.custom;
+    var locked = isLocked(kid, item);
     return ''
-      + '<div class="item '+(a<0?"minus":"")+'" data-row="'+kid+':'+item.id+'">'
+      + '<div class="item '+(a<0?"minus":"")+(locked?" locked":"")+'" data-row="'+kid+':'+item.id+'">'
       +   '<div class="itemtop">'
       +     '<div class="nm">'+esc(item.name)
       +       (item.tag ? '<span class="tag">'+esc(item.tag)+'</span>' : '')
+      +       (locked ? '<span class="lockbadge">🐱 먼저</span>' : '')
       +       (custom ? '<button type="button" class="del" data-del="'+kid+':'+item.id+'" aria-label="항목 삭제">×</button>' : '')
       +       '<small>'+signed+'</small>'
       +     '</div>'
@@ -653,7 +751,7 @@
       +     '<div class="tally'+(n?"":" none")+'">'+tallyHTML(n)+'</div>'
       +     '<div class="ctrl">'
       +       '<button type="button" class="minus-btn" data-step="-1" data-target="'+kid+':'+item.id+'" aria-label="하나 줄이기"'+(n?"":" disabled")+'>−</button>'
-      +       '<button type="button" class="plus-btn" data-step="1" data-target="'+kid+':'+item.id+'" aria-label="하나 더하기">+</button>'
+      +       '<button type="button" class="plus-btn" data-step="1" data-target="'+kid+':'+item.id+'"'+(locked?' data-locked="1"':'')+' aria-label="하나 더하기">+</button>'
       +     '</div>'
       +   '</div>'
       + '</div>';
@@ -672,6 +770,7 @@
       +     '<div class="ktotal"><span class="knum" data-kidtotal="'+kid.code+'">'+fmt(t.net)+'</span><span class="kwon">원</span></div>'
       +   '</div>'
       +   '<div class="ksplit" data-kidsplit="'+kid.code+'">적립 '+fmt(t.plusSum)+'원 · 차감 '+fmt(t.minusSum)+'원</div>'
+      +   (gateOn() ? gateHTML(kid.code) : '')
       +   '<div class="group">'
       +     '<div class="ghead"><span>💙 적립 항목</span><span data-gplus="'+kid.code+'">'+t.plusCnt+'회</span></div>'
       +     plus.map(function(it){ return rowHTML(kid.code, it); }).join('')
@@ -824,10 +923,10 @@
   var pushTimer = null, pollTimer = null, retryTimer = null;
   var pushTries = 0;
   var dirty = false;                       /* 이 기기에만 아직 저장된 변경 */
-  var lastRemote = {cells:{}, custom:{}, settled:{}};
+  var lastRemote = {cells:{}, custom:{}, settled:{}, days:{}};
 
   function normalizeRemote(d){
-    var out = {cells:{}, custom:{}, settled:{}};
+    var out = {cells:{}, custom:{}, settled:{}, days:{}};
     if(!d || typeof d !== "object") return out;
     if(d.cells && typeof d.cells === "object"){
       for(var k in d.cells){
@@ -852,6 +951,15 @@
         out.settled[sk] = { v:(Number(sv.v) === 1 ? 1 : 0), t: Number(sv.t)||0 };
       }
     }
+    if(d.days && typeof d.days === "object"){
+      for(var dk in d.days){
+        var dv = d.days[dk];
+        if(!dv || typeof dv !== "object") continue;
+        var dn = Number(dv.n);
+        if(!isFinite(dn)) continue;
+        out.days[dk] = { n: clampN(dn), t: Number(dv.t)||0 };
+      }
+    }
     return out;
   }
 
@@ -869,6 +977,10 @@
       a = S.settled[k]; b = rem.settled[k];
       if(!a || (Number(a.t)||0) < (Number(b.t)||0)){ S.settled[k] = {v:b.v, t:b.t}; changed = true; }
     }
+    for(k in rem.days){
+      a = S.days[k]; b = rem.days[k];
+      if(!a || (Number(a.t)||0) < (Number(b.t)||0)){ S.days[k] = {n:b.n, t:b.t}; changed = true; }
+    }
     return changed;
   }
 
@@ -884,6 +996,10 @@
     }
     for(k in S.settled){
       a = S.settled[k]; b = rem.settled[k];
+      if(!b || (Number(a.t)||0) > (Number(b.t)||0)) return true;
+    }
+    for(k in S.days){
+      a = S.days[k]; b = rem.days[k];
       if(!b || (Number(a.t)||0) > (Number(b.t)||0)) return true;
     }
     return false;
@@ -915,7 +1031,9 @@
     for(k in S.custom) custom[k] = { list:S.custom[k].list, t:S.custom[k].t };
     var settled = {};
     for(k in S.settled) settled[k] = { v:S.settled[k].v, t:S.settled[k].t };
-    return { schema:1, cells:cells, custom:custom, settled:settled, updatedAt:new Date().toISOString() };
+    var days = {};
+    for(k in S.days) days[k] = { n:S.days[k].n, t:S.days[k].t };
+    return { schema:1, cells:cells, custom:custom, settled:settled, days:days, updatedAt:new Date().toISOString() };
   }
 
   function pushWith(){
@@ -1057,20 +1175,35 @@
     if(stepBtn){
       var target = stepBtn.getAttribute("data-target").split(":");
       var kid = target[0], id = target[1];
+      var step = Number(stepBtn.getAttribute("data-step"));
+      /* 오늘 고양이 화장실을 안 치웠으면 다른 적립은 잠김 */
+      if(step > 0 && stepBtn.getAttribute("data-locked") === "1"){ denyLitter(kid); return; }
       var cur = getCount(viewMonth, kid, id);
-      var next = clampN(cur + Number(stepBtn.getAttribute("data-step")));
+      var next = clampN(cur + step);
       if(next === cur) return;
       setCount(viewMonth, kid, id, next);
-      refreshRow(kid, id);
+      if(id === LITTER_ID && gateOn()){
+        bumpDay(kid, step);
+        renderKids(true);
+      } else {
+        refreshRow(kid, id);
+      }
       refreshNumbers();
       queuePush();
       var it = findItem(kid, id);
-      if(it && Number(stepBtn.getAttribute("data-step")) > 0){
-        var a = amtOf(it, kid);
-        toast((a > 0 ? "+" : "") + fmt(a) + "원 · " + next + "회");
+      if(it && step > 0){
+        if(id === LITTER_ID && gateOn()) toast("🐱 고양이 화장실 치웠어요! 이제 오늘 용돈 벌 수 있어요");
+        else {
+          var a = amtOf(it, kid);
+          toast((a > 0 ? "+" : "") + fmt(a) + "원 · " + next + "회");
+        }
       }
       return;
     }
+
+    /* 고양이 화장실 치우기 버튼 */
+    var litBtn = t.closest ? t.closest("[data-litter]") : null;
+    if(litBtn){ addLitter(litBtn.getAttribute("data-litter")); return; }
 
     /* 월 이동 */
     if(t.id === "prevMonth"){
@@ -1154,6 +1287,26 @@
   });
 
   var armed = {};
+  function addLitter(kid){
+    if(!gateOn()) return;
+    var cur = getCount(TODAY_M, kid, LITTER_ID);
+    setCount(TODAY_M, kid, LITTER_ID, cur + 1);
+    bumpDay(kid, 1);
+    renderKids(true);
+    refreshNumbers();
+    queuePush();
+    toast("🐱 고양이 화장실 치웠어요! 이제 오늘 용돈 벌 수 있어요");
+  }
+  function denyLitter(kid){
+    toast("🐱 고양이 화장실 치우기 먼저! (오늘 1번 치우면 열려요)");
+    var g = document.querySelector('[data-gate="'+kid+'"]');
+    if(g){
+      g.classList.remove("flash");
+      void g.offsetWidth;
+      g.classList.add("flash");
+      try { g.scrollIntoView({block:"center", behavior:"smooth"}); } catch(e){}
+    }
+  }
   function handleDelete(btn){
     var key = btn.getAttribute("data-del");
     var p = key.split(":"), kid = p[0], id = p[1];
@@ -1194,6 +1347,11 @@
 
     if(!name){ errEl.textContent = "항목 이름을 적어 주세요"; nameEl.focus(); return; }
     if(!raw || raw <= 0 || isNaN(raw)){ errEl.textContent = "금액을 숫자로 적어 주세요"; amtEl.focus(); return; }
+    if(sign > 0 && gateOn() && !litterDone(kid)){
+      errEl.textContent = "🐱 고양이 화장실 치우기 먼저!";
+      denyLitter(kid);
+      return;
+    }
     errEl.textContent = "";
 
     var list = getCustom(kid);
