@@ -132,6 +132,11 @@
   .addrow button{flex:0 0 auto; background:var(--a); color:#fff; border-radius:12px; padding:0 14px; font-size:13.5px; font-weight:850}
   .addrow button:active{opacity:.85}
   .extraempty{font-size:12px; font-weight:700; color:#a7b0bf; padding:2px 2px 4px}
+  .delconfirm{display:flex; align-items:center; gap:6px; background:#fff2f2; border:1px solid #ffdada; border-radius:12px; padding:7px 9px; margin:-2px 0 7px; font-size:12px; font-weight:800; color:#c33}
+  .delconfirm .sp{flex:1}
+  .delconfirm button{border-radius:9px; padding:6px 11px; font-size:12px; font-weight:850}
+  .delconfirm .yes{background:#e05353; color:#fff}
+  .delconfirm .no{background:#fff; color:#7b8496; border:1px solid #eef2f7}
 
   .foot{max-width:1240px; margin:14px auto 0; padding:0 16px; font-size:11px; font-weight:700; color:#9aa3b2; line-height:1.6; text-align:center}
 
@@ -667,6 +672,11 @@ function panelHTML(st){
       h += '<div class="task extra' + (xon?' done':'') + '" onclick="toggle(\'' + xk + '\')">' +
            '<span class="box">✓</span><span class="txt">' + esc(it2.t) + '</span>' +
            '<button class="del' + (arm?' arm':'') + '" onclick="event.stopPropagation();askDel(\'' + st.id + '\',\'' + esc(it2.id) + '\')">' + (arm?'삭제?':'×') + '</button></div>';
+      if(arm){
+        h += '<div class="delconfirm"><span>이 과제를 지울까요?</span><span class="sp"></span>' +
+             '<button class="no" onclick="cancelDel()">취소</button>' +
+             '<button class="yes" onclick="doDel(\'' + st.id + '\',\'' + esc(it2.id) + '\')">삭제</button></div>';
+      }
     }
     h += '<div class="addrow">' +
          '<input id="add-' + st.id + '" data-sid="' + st.id + '" type="text" maxlength="60" placeholder="추가할 과제 입력" ' +
@@ -749,26 +759,29 @@ function addExtra(sid){
 }
 
 function askDel(sid, id){
-  if(pendingDel && pendingDel.sid === sid && pendingDel.id === id){
-    clearTimeout(delTimer);
-    pendingDel = null;
-    var e = S.extras[sid] || {list:[], t:0};
-    e.list = e.list.filter(function(x){ return x.id !== id; });
-    e.t = Date.now();
-    S.extras[sid] = e;
-    delete S.items[xKey(sid, id)];
-    lastSig = '';
-    saveLocal();
-    render();
-    queuePush();
-    toast('삭제했어요');
-    return;
-  }
   pendingDel = {sid:sid, id:id};
   lastSig = '';
   render();
-  clearTimeout(delTimer);
-  delTimer = setTimeout(function(){ pendingDel = null; lastSig = ''; render(); }, 3000);
+}
+
+function cancelDel(){
+  pendingDel = null;
+  lastSig = '';
+  render();
+}
+
+function doDel(sid, id){
+  pendingDel = null;
+  var e = S.extras[sid] || {list:[], t:0};
+  e.list = e.list.filter(function(x){ return x.id !== id; });
+  e.t = Date.now();
+  S.extras[sid] = e;
+  delete S.items[xKey(sid, id)];
+  lastSig = '';
+  saveLocal();
+  render();
+  queuePush();
+  toast('삭제했어요');
 }
 
 function toggleExtras(sid){
