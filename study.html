@@ -138,6 +138,64 @@
   .delconfirm .yes{background:#e05353; color:#fff}
   .delconfirm .no{background:#fff; color:#7b8496; border:1px solid #eef2f7}
 
+  /* ── 포인트 · 공부 시간 ── */
+  .pmain{min-width:0; flex:1 1 auto}
+  .pbadge{flex:0 0 auto; text-align:right; background:linear-gradient(135deg,#fff8ea,#ffeaca); border:1.5px solid #ffe1b4; border-radius:16px; padding:7px 11px 8px}
+  .pbadge .pv{display:block; font-size:18px; font-weight:900; letter-spacing:-.7px; color:#b06d12; line-height:1; font-variant-numeric:tabular-nums}
+  .pbadge .pv span{font-size:11px; font-weight:850}
+  .pbadge .pd{display:block; font-size:10px; font-weight:850; color:#c59242; margin-top:4px}
+  .pod{margin-top:10px; background:#f8fafc; border:1.5px solid #eef2f7; border-radius:16px; padding:9px 10px 10px}
+  .podrow{display:flex; align-items:center; gap:7px}
+  .sbtn{flex:1 1 auto; min-width:0; border-radius:12px; padding:11px 10px; font-size:14.5px; font-weight:900; letter-spacing:-.4px; background:var(--a); color:#fff}
+  .sbtn:active{opacity:.85}
+  .sbtn.stop{background:#e05353}
+  .sbtn.again{flex:0 0 auto; background:#fff; color:var(--a); border:1.5px solid var(--a); padding:9px 11px; font-size:12px; font-weight:850}
+  .ses{flex:1 1 auto; min-width:0}
+  .ses .lbl{display:block; font-size:10px; font-weight:850; color:var(--muted); margin-bottom:2px}
+  .ses .live{display:block; font-size:23px; font-weight:900; letter-spacing:-1.2px; line-height:1; color:#e0662e; font-variant-numeric:tabular-nums}
+  .ses .range{display:block; font-size:15px; font-weight:900; letter-spacing:-.5px; line-height:1.2; font-variant-numeric:tabular-nums}
+  .ses .range span{display:inline-block; font-size:11.5px; font-weight:800; color:var(--muted); margin-left:5px; letter-spacing:0}
+  .mini{flex:0 0 auto; background:#fff; border:1.5px solid #e6ecf4; border-radius:11px; padding:8px 9px; font-size:11.5px; font-weight:850; color:#9aa3b2}
+  .mini.arm{background:#ffe8e8; border-color:#ffd0d0; color:#d94242}
+  .bonus{display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:9px; padding-top:9px; border-top:1px dashed #e3e9f2}
+  .bonus .bl{font-size:10.5px; font-weight:850; color:var(--muted); margin-right:1px}
+  .bchip{background:#fff; border:1.5px solid #e6ecf4; border-radius:99px; padding:5px 9px; font-size:11.5px; font-weight:850; color:#5d6675}
+  .bchip.up{color:#2f9e6b; border-color:#cdece0; background:#f4fdf9}
+  .bchip.down{color:#d94242; border-color:#ffd9d9; background:#fff8f8}
+  .bval{font-size:11px; font-weight:900; color:#b06d12; margin-left:auto}
+  .binput{display:flex; gap:5px; margin-top:7px}
+  .binput input{flex:1 1 auto; min-width:0; border:1.5px solid #e6ecf4; background:#fff; border-radius:11px; padding:9px 11px; font-family:inherit; font-size:16px; font-weight:750; color:var(--ink); -webkit-user-select:text; user-select:text}
+  .binput input:focus{outline:none; border-color:var(--a)}
+  .binput button{flex:0 0 auto; background:#2b2f3a; color:#fff; border-radius:11px; padding:0 13px; font-size:12.5px; font-weight:850}
+
+  /* ── 이번 주 통계 ── */
+  .stats{background:#fff; border-radius:24px; padding:15px 14px 16px; box-shadow:var(--shadow); margin-top:13px}
+  .stats h2{font-size:16px; margin:0 0 2px; letter-spacing:-.6px; font-weight:900}
+  .stats .sub{font-size:11px; font-weight:750; color:var(--muted); margin-bottom:12px; line-height:1.45}
+  .sgrid{display:grid; grid-template-columns:1fr; gap:12px}
+  .sbox{border:1.5px solid var(--line); border-radius:18px; padding:12px 12px 13px; --a:var(--danhee); --asoft:var(--danhee-soft)}
+  .sbox[data-sid="danyeong"]{--a:var(--danyeong); --asoft:var(--danyeong-soft)}
+  .sboxh{display:flex; align-items:center; gap:6px; font-size:14px; font-weight:900; letter-spacing:-.4px; margin-bottom:9px}
+  .sboxh .tp{margin-left:auto; font-size:11.5px; font-weight:900; color:#b06d12; background:#fff6e3; border-radius:99px; padding:4px 9px}
+  .srow{display:flex; gap:6px; margin-bottom:11px}
+  .skpi{flex:1 1 0; min-width:0; background:var(--asoft); border-radius:13px; padding:8px 9px}
+  .skpi .k{font-size:10px; font-weight:850; color:var(--a); opacity:.9}
+  .skpi .v{font-size:15px; font-weight:900; letter-spacing:-.5px; margin-top:2px; font-variant-numeric:tabular-nums}
+  .skpi .v span{font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:0}
+  .chart{padding-top:2px}
+  .chrow{display:flex; align-items:center; gap:5px; margin-bottom:5px}
+  .cdl{flex:0 0 15px; font-size:10.5px; font-weight:850; color:var(--muted); text-align:center}
+  .chrow.now .cdl{color:var(--a)}
+  .track{flex:1 1 0; min-width:0; height:9px; border-radius:99px; background:#f1f4f9; overflow:hidden}
+  .track i{display:block; height:100%; border-radius:99px; background:var(--a)}
+  .track.p i{background:repeating-linear-gradient(45deg,#c6d2e4,#c6d2e4 3px,#e8eef6 3px,#e8eef6 6px)}
+  .cv{flex:0 0 33px; font-size:9.5px; font-weight:850; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums}
+  .chrow.future{opacity:.42}
+  .legend{display:flex; gap:12px; font-size:10px; font-weight:800; color:var(--muted); margin-top:9px}
+  .legend i{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px; vertical-align:-1px; background:#ef7d4e}
+  .legend i.pc{background:repeating-linear-gradient(45deg,#c6d2e4,#c6d2e4 2px,#e8eef6 2px,#e8eef6 4px)}
+  @media (min-width:900px){ .sgrid{grid-template-columns:1fr 1fr; gap:14px} }
+
   .foot{max-width:1240px; margin:14px auto 0; padding:0 16px; font-size:11px; font-weight:700; color:#9aa3b2; line-height:1.6; text-align:center}
 
   .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,20px); background:#2b2f3a; color:#fff; font-size:13px; font-weight:750; padding:10px 17px; border-radius:99px; opacity:0; pointer-events:none; transition:.25s; z-index:40; max-width:88vw; text-align:center}
@@ -184,6 +242,7 @@
 
   <div class="daytabs" id="daytabs"></div>
   <div class="grid" id="grid"></div>
+  <div class="stats" id="stats"></div>
 </div>
 <div class="foot">체크는 가족 기기에 몇 초 안에 함께 나타나요 · 인터넷이 끊겨도 이 기기에는 저장됩니다</div>
 <div class="toast" id="toast"></div>
@@ -270,8 +329,10 @@ var LIBRE_DEFAULT = {
 };
 
 /* ── 상태 ── */
-var S = { items:{}, libre:LIBRE_DEFAULT, extras:{danhee:{list:[],t:0}, danyeong:{list:[],t:0}} };
+var S = { items:{}, libre:LIBRE_DEFAULT, extras:{danhee:{list:[],t:0}, danyeong:{list:[],t:0}}, sessions:{}, bonusPts:{danhee:{val:0,t:0}, danyeong:{val:0,t:0}} };
 var lastRemote = {};
+var lastRemoteSessions = {};
+var lastRemoteBonus = {};
 var lastSig = '';
 var pulling = false;
 var pushTimer = null;
@@ -280,7 +341,9 @@ var pollTimer = null;
 var pollDelay = CFG.poll;
 var selectedDay = null;
 var extrasOpen = {danhee:false, danyeong:false};
+var bonusInputOpen = {danhee:false, danyeong:false};
 var pendingDel = null, delTimer = null;
+var pendingReset = null, resetTimer = null;
 var LS_KEY = 'studyDashboard.v1';
 
 /* ── 날짜 도우미 ── */
@@ -304,7 +367,7 @@ function isOn(k){ var v=S.items[k]; return !!(v && v.c); }
 
 /* ── 로컬 저장 ── */
 function saveLocal(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify({items:S.items, libre:S.libre, extras:S.extras, savedAt:Date.now()})); }catch(e){}
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({items:S.items, libre:S.libre, extras:S.extras, sessions:S.sessions, bonusPts:S.bonusPts, savedAt:Date.now()})); }catch(e){}
 }
 function loadLocal(){
   try{
@@ -317,6 +380,22 @@ function loadLocal(){
       ['danhee','danyeong'].forEach(function(sid){
         var e = d.extras[sid];
         if(e && Array.isArray(e.list)){ S.extras[sid] = {list:e.list, t:Number(e.t)||0}; }
+      });
+    }
+    if(d && d.sessions && typeof d.sessions === 'object'){
+      var ss = {};
+      for(var sk in d.sessions){
+        var sv = d.sessions[sk];
+        if(!sv || typeof sv !== 'object') continue;
+        ss[sk] = {s:Number(sv.s)||0, e:(sv.e==null?null:(Number(sv.e)||0)), t:Number(sv.t)||0};
+        if(sv.d) ss[sk].d = 1;
+      }
+      S.sessions = ss;
+    }
+    if(d && d.bonusPts && typeof d.bonusPts === 'object'){
+      ['danhee','danyeong'].forEach(function(sid){
+        var b = d.bonusPts[sid];
+        if(b && typeof b === 'object'){ S.bonusPts[sid] = {val:Number(b.val)||0, t:Number(b.t)||0}; }
       });
     }
   }catch(e){}
@@ -347,7 +426,40 @@ function normalize(d){
       }
     });
   }
-  return {items:items, libre:libre, extras:extras};
+  var sessions = {};
+  if(d && d.sessions && typeof d.sessions === 'object'){
+    for(var sk in d.sessions){
+      var sv = d.sessions[sk];
+      if(!sv || typeof sv !== 'object') continue;
+      var sNum = Number(sv.s) || 0;
+      sessions[sk] = {s:sNum, e:(sNum && sv.e!=null ? (Number(sv.e)||0) : null), t:Number(sv.t)||0};
+      if(sv.d) sessions[sk].d = 1;
+    }
+  }
+  var bonusPts = null;
+  if(d && d.bonusPts && typeof d.bonusPts === 'object'){
+    bonusPts = {};
+    ['danhee','danyeong'].forEach(function(sid){
+      var b = d.bonusPts[sid];
+      if(b && typeof b === 'object'){ bonusPts[sid] = {val:Number(b.val)||0, t:Number(b.t)||0}; }
+    });
+  }
+  return {items:items, libre:libre, extras:extras, sessions:sessions, bonusPts:bonusPts};
+}
+function mergeSessions(src){
+  if(!src) return;
+  for(var k in src){
+    var a = S.sessions[k], b = src[k];
+    if(!b) continue;
+    if(!a || (Number(b.t)||0) > (Number(a.t)||0)) S.sessions[k] = b;
+  }
+}
+function mergeBonus(src){
+  if(!src) return;
+  ['danhee','danyeong'].forEach(function(sid){
+    var b = src[sid], a = S.bonusPts[sid];
+    if(b && (!a || (Number(b.t)||0) > (Number(a.t)||0))) S.bonusPts[sid] = {val:Number(b.val)||0, t:Number(b.t)||0};
+  });
 }
 function mergeExtras(src){
   if(!src) return;
@@ -379,13 +491,30 @@ function pull(quiet){
     mergeItems(S.items, rem.items);
     if(rem.libre) S.libre = rem.libre;
     mergeExtras(rem.extras);
+    mergeSessions(rem.sessions);
+    mergeBonus(rem.bonusPts);
     lastRemote = {};
     for(var k in rem.items) lastRemote[k] = rem.items[k];
+    lastRemoteSessions = rem.sessions || {};
+    lastRemoteBonus = rem.bonusPts || {};
     saveLocal();
     render();
     var dirty = false;
     for(var k2 in S.items){
       if(!lastRemote[k2] || S.items[k2].t > lastRemote[k2].t){ dirty = true; break; }
+    }
+    if(!dirty){
+      for(var sk in S.sessions){
+        var rs = lastRemoteSessions[sk];
+        if(!rs || (Number(S.sessions[sk].t)||0) > (Number(rs.t)||0)){ dirty = true; break; }
+      }
+    }
+    if(!dirty){
+      ['danhee','danyeong'].forEach(function(sid){
+        if(dirty) return;
+        var a = S.bonusPts[sid] || {val:0,t:0}, b = lastRemoteBonus[sid];
+        if(!b || (Number(a.t)||0) > (Number(b.t)||0)) dirty = true;
+      });
     }
     if(dirty) return pushWith(rem);
     setSync('ok');
@@ -398,13 +527,16 @@ function pull(quiet){
 }
 
 function pushWith(base){
-  return fetchRemote().catch(function(){ return base; }).then(function(fresh){
-    mergeItems(S.items, fresh.items);
+  return fetchRemote().catch(function(){ return base || {}; }).then(function(fresh){
+    fresh = fresh || {};
+    mergeItems(S.items, fresh.items || {});
     if(fresh.libre) S.libre = fresh.libre;
     mergeExtras(fresh.extras);
+    mergeSessions(fresh.sessions);
+    mergeBonus(fresh.bonusPts);
     var items = {};
     for(var k in S.items){
-      var l = S.items[k], r = fresh.items[k];
+      var l = S.items[k], r = (fresh.items || {})[k];
       if(!r || l.t >= r.t) items[k] = l; else items[k] = r;
     }
     var cutoff = Date.now() - 21*86400000;
@@ -420,7 +552,28 @@ function pushWith(base){
       var ts = Date.parse(ds + 'T00:00:00');
       if(isFinite(ts) && ts < cutoff) delete items[k2];
     }
-    var payload = {schema:1, items:items, libre:S.libre, extras:S.extras, updatedAt:new Date().toISOString()};
+    /* 공부 세션 · 엄마 보너스 병합 */
+    var sessions = {};
+    for(var sk in S.sessions){
+      var a2 = S.sessions[sk], b2 = (fresh.sessions || {})[sk];
+      sessions[sk] = (!b2 || (Number(a2.t)||0) >= (Number(b2.t)||0)) ? a2 : b2;
+    }
+    for(var sk0 in (fresh.sessions || {})){
+      if(!sessions[sk0]) sessions[sk0] = fresh.sessions[sk0];
+    }
+    var scut = Date.now() - 70*86400000;
+    for(var sk2 in sessions){
+      var sds = String(sk2).split('|')[1];
+      var sts = Date.parse(sds + 'T00:00:00');
+      if(isFinite(sts) && sts < scut) delete sessions[sk2];
+    }
+    var bonusPts = {};
+    ['danhee','danyeong'].forEach(function(sid){
+      var a3 = S.bonusPts[sid] || {val:0, t:0};
+      var b3 = (fresh.bonusPts || {})[sid];
+      bonusPts[sid] = (!b3 || (Number(a3.t)||0) >= (Number(b3.t)||0)) ? {val:Number(a3.val)||0, t:Number(a3.t)||0} : {val:Number(b3.val)||0, t:Number(b3.t)||0};
+    });
+    var payload = {schema:1, items:items, libre:S.libre, extras:S.extras, sessions:sessions, bonusPts:bonusPts, updatedAt:new Date().toISOString()};
     var body = JSON.stringify(payload);
     return fetch(CFG.write, {
       method:'PUT',
@@ -430,8 +583,14 @@ function pushWith(base){
     }).then(function(r){
       if(!r.ok) throw new Error('저장 실패 '+r.status);
       S.items = items;
+      S.sessions = sessions;
+      S.bonusPts = bonusPts;
       lastRemote = {};
       for(var k3 in items) lastRemote[k3] = items[k3];
+      lastRemoteSessions = {};
+      for(var sk3 in sessions) lastRemoteSessions[sk3] = sessions[sk3];
+      lastRemoteBonus = {};
+      ['danhee','danyeong'].forEach(function(sid){ lastRemoteBonus[sid] = bonusPts[sid]; });
       saveLocal();
       setSync('ok');
       mirrorPut(body);
@@ -453,7 +612,7 @@ function queuePush(){
   pushTimer = setTimeout(function(){
     if(pulling){ queuePush(); return; }
     pulling = true; setSync('busy','저장 중');
-    pushWith({items:{},libre:null}).then(function(){ pulling=false; schedulePoll(); });
+    pushWith({items:{},libre:null,extras:null,sessions:{},bonusPts:null}).then(function(){ pulling=false; schedulePoll(); });
   }, 350);
 }
 
@@ -511,6 +670,7 @@ function updateClock(){
   tl.textContent = label;
   tl.className = 'tlabel ' + cls;
   document.getElementById('tremain').textContent = remain;
+  tickLive();
 }
 
 /* ── 계산 ── */
@@ -555,18 +715,108 @@ function weekStat(sid){
 }
 function pct(s){ return s.total ? Math.round(s.done/s.total*100) : 0; }
 
+/* ── 포인트 계산 ── */
+var PT_PER_TASK = 10, PT_DAY_BONUS = 50;
+function bonusVal(sid){ var b = S.bonusPts[sid]; return b ? (Number(b.val)||0) : 0; }
+function dayPointDetail(sid, ds, dk, isToday){
+  var done = 0, total = 0;
+  var plan = planList(sid, dk);
+  for(var i=0;i<plan.length;i++){ total++; if(isOn(pKey(sid, ds, i))) done++; }
+  if(isToday){
+    if(S.libre && S.libre.date === ds){
+      var lb = libreList(sid);
+      for(var j=0;j<lb.length;j++){ total++; if(isOn(lbKey(sid, ds, lb[j].t))) done++; }
+    }
+    var el = extraList(sid);
+    for(var q=0;q<el.length;q++){ total++; if(isOn(xKey(sid, el[q].id))) done++; }
+  }
+  var pts = done * PT_PER_TASK;
+  var full = (total > 0 && done === total);
+  if(full) pts += PT_DAY_BONUS;
+  return {done:done, total:total, pts:pts, full:full};
+}
+function todayPointDetail(sid){ return dayPointDetail(sid, todayStr(), dayKeyOf(todayDate()), true); }
+function cumPoints(sid){
+  var tds = todayStr();
+  var earliest = null;
+  for(var k in S.items){
+    var p = String(k).split('|');
+    if(p[0] === 'p' && p[1] === sid && p[2]){
+      if(!earliest || p[2] < earliest) earliest = p[2];
+    }
+  }
+  var start = earliest ? parseDS(earliest) : todayDate();
+  var d = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  var today = todayDate();
+  var pts = 0, guard = 0;
+  while(d <= today && guard++ < 400){
+    var ds = dateStr(d);
+    pts += dayPointDetail(sid, ds, dayKeyOf(d), ds === tds).pts;
+    d.setDate(d.getDate() + 1);
+  }
+  return pts + bonusVal(sid);
+}
+
+/* ── 공부 시간 세션 ── */
+function parseDS(ds){
+  var p = String(ds).split('-');
+  if(p.length < 3) return todayDate();
+  return new Date(Number(p[0]), Number(p[1])-1, Number(p[2]));
+}
+function sessOf(sid, ds){
+  var x = S.sessions[sid + '|' + ds];
+  if(!x || !x.s) return null;
+  return x;
+}
+function elapsedText(ms){
+  var t = Math.max(0, Math.floor(ms/1000));
+  var h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60;
+  return (h<10?'0':'')+h + ':' + pad(m) + ':' + pad(s);
+}
+function durText(ms){
+  var m = Math.max(0, Math.round(ms/60000));
+  if(m < 1) return '1분 미만';
+  if(m < 60) return m + '분';
+  return Math.floor(m/60) + '시간 ' + (m%60 ? (m%60) + '분' : '');
+}
+function sessMinutes(x){
+  if(!x || !x.s) return 0;
+  var e = x.e || Date.now();
+  return Math.max(0, (e - x.s)/60000);
+}
+function weekStats(sid){
+  var mon = mondayOf(todayDate()), today = todayDate(), tds = todayStr();
+  var days = [], totalMin = 0, elapsed = 0, maxMin = 1;
+  for(var i=0;i<7;i++){
+    var d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+i);
+    var ds = dateStr(d), future = d > today;
+    var x = sessOf(sid, ds);
+    var min = x ? Math.round(sessMinutes(x)) : 0;
+    var det = future ? {done:0,total:0} : dayPointDetail(sid, ds, DAYS[i], ds === tds);
+    if(!future){
+      totalMin += min; elapsed++;
+      if(min > maxMin) maxMin = min;
+    }
+    days.push({dk:DAYS[i], ds:ds, min:min, pc:(det.total ? pct(det) : 0), future:future, isToday:(ds === tds)});
+  }
+  return {days:days, totalMin:totalMin, avg:(elapsed ? Math.round(totalMin/elapsed) : 0), maxMin:maxMin};
+}
+
 /* ── 렌더 ── */
 function render(){
   if(!selectedDay) selectedDay = dayKeyOf(todayDate());
   var sig = JSON.stringify(S.items) + '|' + todayStr() + '|' + selectedDay + '|' +
             JSON.stringify(extrasOpen) + '|' + (S.libre && S.libre.date ? S.libre.date : '') +
             '|' + JSON.stringify(libreList('danhee')) + JSON.stringify(libreList('danyeong')) +
-            '|' + JSON.stringify(S.extras) + '|' + (pendingDel ? pendingDel.sid + pendingDel.id : '');
+            '|' + JSON.stringify(S.extras) + '|' + (pendingDel ? pendingDel.sid + pendingDel.id : '') +
+            '|' + JSON.stringify(S.sessions) + '|' + JSON.stringify(S.bonusPts) +
+            '|' + (pendingReset||'') + '|' + JSON.stringify(bonusInputOpen);
   if(sig === lastSig){ updateClock(); return; }
   lastSig = sig;
   renderTodayLine();
   renderDayTabs();
   renderPanels();
+  renderStats();
   updateClock();
 }
 
@@ -620,10 +870,49 @@ function panelHTML(st){
   var dayTotal = ps.total + (showLibre ? lbs.total : 0) + (isToday ? ex.total : 0);
 
   var h = '';
+  var cum = cumPoints(st.id), tpd = todayPointDetail(st.id);
   h += '<article class="panel" data-sid="' + st.id + '">';
   h += '<div class="phead"><span class="pavatar">' + st.emoji + '</span>' +
-       '<span style="min-width:0"><span class="pname">' + st.name + '</span><span class="ptag">' + st.tag + '</span></span>' +
-       '<span class="pgoal">⏰ ' + st.goal + ' 완료</span></div>';
+       '<span class="pmain"><span class="pname">' + st.name + '</span><span class="ptag">' + st.tag + ' · ⏰ ' + st.goal + '</span></span>' +
+       '<span class="pbadge"><span class="pv">⭐ ' + cum + '<span> P</span></span><span class="pd">오늘 +' + tpd.pts + 'P</span></span></div>';
+
+  /* 공부 시작·끝 기록 + 엄마 보너스 */
+  var ses = sessOf(st.id, ds);
+  if(isToday){
+    h += '<div class="pod"><div class="podrow">';
+    if(!ses){
+      h += '<button class="sbtn" onclick="startStudy(\'' + st.id + '\',\'' + ds + '\')">▶ 공부 시작</button>';
+    }else if(!ses.e){
+      h += '<span class="ses"><span class="lbl">📖 공부 중 · ' + fmtHM(ses.s) + ' 시작</span>' +
+           '<span class="live" id="live-' + st.id + '">' + elapsedText(Date.now() - ses.s) + '</span></span>' +
+           '<button class="sbtn stop" onclick="endStudy(\'' + st.id + '\',\'' + ds + '\')">⏹ 공부 끝</button>';
+    }else{
+      h += '<span class="ses"><span class="lbl">오늘 공부 시간</span>' +
+           '<span class="range">' + fmtHM(ses.s) + ' ~ ' + fmtHM(ses.e) +
+           '<span>' + durText(ses.e - ses.s) + '</span></span></span>' +
+           '<button class="sbtn again" onclick="startStudy(\'' + st.id + '\',\'' + ds + '\')">▶ 다시</button>';
+    }
+    if(ses){
+      var arm = (pendingReset === st.id);
+      h += '<button class="mini' + (arm?' arm':'') + '" onclick="askReset(\'' + st.id + '\')">' + (arm?'초기화?':'↺') + '</button>';
+    }
+    h += '</div>';
+    h += '<div class="bonus"><span class="bl">엄마 보너스</span>' +
+         '<button class="bchip up" onclick="addBonus(\'' + st.id + '\',10)">+10P</button>' +
+         '<button class="bchip up" onclick="addBonus(\'' + st.id + '\',50)">+50P</button>' +
+         '<button class="bchip down" onclick="addBonus(\'' + st.id + '\',-100)">−100P</button>' +
+         '<button class="bchip" onclick="toggleBonusInput(\'' + st.id + '\')">직접</button>' +
+         (bonusVal(st.id) ? '<span class="bval">' + (bonusVal(st.id)>0?'+':'') + bonusVal(st.id) + 'P</span>' : '') +
+         '</div>';
+    if(bonusInputOpen[st.id]){
+      h += '<div class="binput"><input id="bp-' + st.id + '" type="number" inputmode="numeric" placeholder="예: 30 또는 -50">' +
+           '<button onclick="applyBonusInput(\'' + st.id + '\')">적용</button></div>';
+    }
+    h += '</div>';
+  }else if(ses && ses.e){
+    h += '<div class="pod"><div class="podrow"><span class="ses"><span class="lbl">' + fmtDate(ds) + ' 공부 기록</span>' +
+         '<span class="range">' + fmtHM(ses.s) + ' ~ ' + fmtHM(ses.e) + '<span>' + durText(ses.e - ses.s) + '</span></span></span></div></div>';
+  }
 
   h += '<div class="pstats">' +
        '<div class="pstat"><div class="k">' + (isToday ? '오늘 수행률' : DAYNAME[dk] + '요일') + '</div>' +
@@ -719,6 +1008,56 @@ function panelHTML(st){
   return h;
 }
 
+function renderStats(){
+  var mon = mondayOf(todayDate());
+  var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate()+6);
+  var html = '<h2>📊 이번 주 공부 통계</h2>' +
+    '<div class="sub">' + (mon.getMonth()+1) + '/' + mon.getDate() + ' ~ ' + (sun.getMonth()+1) + '/' + sun.getDate() +
+    ' · 과제 1개 +' + PT_PER_TASK + 'P, 하루 100% +' + PT_DAY_BONUS + 'P · 공부 시간은 ▶ 시작 ~ ⏹ 끝 기록 기준</div>';
+  html += '<div class="sgrid">';
+  for(var i=0;i<STUDENTS.length;i++){
+    var st = STUDENTS[i];
+    var ws = weekStats(st.id);
+    var cum = cumPoints(st.id);
+    var tpd = todayPointDetail(st.id);
+    html += '<div class="sbox" data-sid="' + st.id + '">';
+    html += '<div class="sboxh"><span>' + st.emoji + '</span><span>' + st.name + ' 이번 주</span>' +
+            '<span class="tp">오늘 +' + tpd.pts + 'P</span></div>';
+    html += '<div class="srow">' +
+      '<div class="skpi"><div class="k">⭐ 총 누적 포인트</div><div class="v">' + cum + '<span> P</span></div></div>' +
+      '<div class="skpi"><div class="k">이번 주 공부</div><div class="v">' + fmtMin(ws.totalMin) + '</div></div>' +
+      '<div class="skpi"><div class="k">일 평균</div><div class="v">' + fmtMin(ws.avg) + '</div></div>' +
+      '</div>';
+    html += '<div class="chart">';
+    for(var d=0;d<ws.days.length;d++){
+      var dd = ws.days[d];
+      var tw = ws.maxMin ? Math.round(dd.min / ws.maxMin * 100) : 0;
+      if(dd.min > 0 && tw < 4) tw = 4;
+      html += '<div class="chrow' + (dd.isToday?' now':'') + (dd.future?' future':'') + '">' +
+        '<span class="cdl">' + DAYNAME[dd.dk] + '</span>' +
+        '<div class="track"><i style="width:' + tw + '%"></i></div>' +
+        '<span class="cv">' + (dd.min ? dd.min + '분' : '—') + '</span>' +
+        '<div class="track p"><i style="width:' + (dd.future ? 0 : dd.pc) + '%"></i></div>' +
+        '<span class="cv">' + (dd.future ? '—' : dd.pc + '%') + '</span>' +
+        '</div>';
+    }
+    html += '</div>';
+    html += '<div class="legend"><span><i></i>공부 시간(분)</span><span><i class="pc"></i>수행률(%)</span></div>';
+    html += '</div>';
+  }
+  html += '</div>';
+  document.getElementById('stats').innerHTML = html;
+}
+function fmtMin(m){
+  m = Math.max(0, Math.round(m));
+  if(m < 60) return m + '분';
+  return Math.floor(m/60) + '시간' + (m%60 ? ' ' + (m%60) + '분' : '');
+}
+function fmtHM(ms){
+  var d = new Date(ms);
+  return pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
 function fmtDate(ds){
   var p = String(ds).split('-');
   if(p.length < 3) return ds;
@@ -792,6 +1131,90 @@ function toggleExtras(sid){
   extrasOpen[sid] = !extrasOpen[sid];
   lastSig = '';
   render();
+}
+
+/* ── 공부 시작·끝 ── */
+function startStudy(sid, ds){
+  if(!ds) ds = todayStr();
+  S.sessions[sid + '|' + ds] = {s: Date.now(), e: null, t: Date.now()};
+  pendingReset = null; clearTimeout(resetTimer);
+  lastSig = '';
+  saveLocal();
+  render();
+  queuePush();
+  toast('공부 시작! 화이팅 💪');
+}
+
+function endStudy(sid, ds){
+  if(!ds) ds = todayStr();
+  var key = sid + '|' + ds, x = S.sessions[key];
+  if(!x || !x.s) return;
+  x.e = Date.now(); x.t = Date.now();
+  lastSig = '';
+  saveLocal();
+  render();
+  queuePush();
+  toast('공부 기록 완료 · ' + durText(x.e - x.s));
+}
+
+function askReset(sid){
+  if(pendingReset === sid){ doReset(sid); return; }
+  pendingReset = sid;
+  lastSig = '';
+  render();
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(function(){
+    if(pendingReset === sid){ pendingReset = null; lastSig = ''; render(); }
+  }, 4000);
+}
+
+function doReset(sid){
+  pendingReset = null; clearTimeout(resetTimer);
+  var key = sid + '|' + todayStr();
+  if(S.sessions[key]) S.sessions[key] = {s:0, e:null, t:Date.now(), d:1};
+  lastSig = '';
+  saveLocal();
+  render();
+  queuePush();
+  toast('오늘 공부 기록을 지웠어요');
+}
+
+/* ── 엄마 포인트 보너스 ── */
+function addBonus(sid, delta){
+  var b = S.bonusPts[sid] || {val:0, t:0};
+  S.bonusPts[sid] = {val: (Number(b.val)||0) + delta, t: Date.now()};
+  lastSig = '';
+  saveLocal();
+  render();
+  queuePush();
+  toast((delta>0?'+':'') + delta + 'P · 포인트에 반영했어요');
+}
+
+function toggleBonusInput(sid){
+  bonusInputOpen[sid] = !bonusInputOpen[sid];
+  lastSig = '';
+  render();
+}
+
+function applyBonusInput(sid){
+  var el = document.getElementById('bp-' + sid);
+  if(!el) return;
+  var v = parseInt(String(el.value || '').replace(/[^0-9-]/g, ''), 10);
+  if(!isFinite(v) || !v){ toast('숫자를 입력해 주세요'); el.focus(); return; }
+  el.value = '';
+  addBonus(sid, v);
+}
+
+function tickLive(){
+  var ds = todayStr();
+  for(var i=0;i<STUDENTS.length;i++){
+    var sid = STUDENTS[i].id;
+    var x = sessOf(sid, ds);
+    if(x && !x.e){
+      var el = document.getElementById('live-' + sid);
+      if(el) el.textContent = elapsedText(Date.now() - x.s);
+    }
+  }
 }
 
 var toastTimer = null;
