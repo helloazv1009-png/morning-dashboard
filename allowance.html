@@ -639,6 +639,11 @@
     saveLocal();
   }
   /* 이번 달(오늘) 화면에서만 잠금이 걸린다 · 지난 달 기록은 자유롭게 고칠 수 있다 */
+  var DAYPASS = dayStr();
+  function checkDayRollover(){
+    var d = dayStr();
+    if(d !== DAYPASS){ DAYPASS = d; renderAll(); }
+  }
   function gateOn(){ return viewMonth === TODAY_M; }
   function litterDone(kid){ return dayCount(kid) > 0; }
   function isLocked(kid, item){
@@ -1095,6 +1100,7 @@
       var changed = mergeRemote(rem);
       lastRemote = rem;
       saveLocal();
+      checkDayRollover();
       if(changed) renderAll();
       if(isLocalNewer(rem)){ dirty = true; return pushWith(); }
       setSync("ok");
@@ -1176,8 +1182,13 @@
       var target = stepBtn.getAttribute("data-target").split(":");
       var kid = target[0], id = target[1];
       var step = Number(stepBtn.getAttribute("data-step"));
-      /* 오늘 고양이 화장실을 안 치웠으면 다른 적립은 잠김 */
-      if(step > 0 && stepBtn.getAttribute("data-locked") === "1"){ denyLitter(kid); return; }
+      var it = findItem(kid, id);
+      /* 오늘 고양이 화장실을 안 치웠으면 다른 적립은 잠김 (자정이 지나 화면이 낡았어도 한 번 더 확인) */
+      if(step > 0 && it && isLocked(kid, it)){
+        denyLitter(kid);
+        if(stepBtn.getAttribute("data-locked") !== "1"){ renderKids(true); refreshNumbers(); }
+        return;
+      }
       var cur = getCount(viewMonth, kid, id);
       var next = clampN(cur + step);
       if(next === cur) return;
@@ -1190,7 +1201,6 @@
       }
       refreshNumbers();
       queuePush();
-      var it = findItem(kid, id);
       if(it && step > 0){
         if(id === LITTER_ID && gateOn()) toast("🐱 고양이 화장실 치웠어요! 이제 오늘 용돈 벌 수 있어요");
         else {
@@ -1413,7 +1423,7 @@
   pull(false);
 
   document.addEventListener("visibilitychange", function(){
-    if(document.visibilityState === "visible") pull(true);
+    if(document.visibilityState === "visible"){ checkDayRollover(); pull(true); }
     else schedulePoll();
   });
   window.addEventListener("focus", function(){ pull(true); });
