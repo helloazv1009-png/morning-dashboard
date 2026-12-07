@@ -350,6 +350,16 @@ var LIBRE_DEFAULT = {
   ]
 };
 
+/* 나중에 더한 항목: 이 날짜 전 날짜의 기록에는 넣지 않는다 (지난 날 수행률·포인트가 줄지 않게) */
+var PLAN_FROM = {
+  danhee:   { wed: { 5: '2026-12-07' } },   /* 웅진선생님 숙제 */
+  danyeong: { fri: { 6: '2026-12-07' } }
+};
+function itemActive(sid, dk, i, ds){
+  var f = PLAN_FROM[sid] && PLAN_FROM[sid][dk] && PLAN_FROM[sid][dk][i];
+  return !f || String(ds) >= f;
+}
+
 /* ── 상태 ── */
 var S = { items:{}, libre:LIBRE_DEFAULT, extras:{danhee:{list:[],t:0}, danyeong:{list:[],t:0}}, sessions:{}, bonusPts:{danhee:{val:0,t:0}, danyeong:{val:0,t:0}}, moms:{} };
 var lastRemote = {};
@@ -751,9 +761,13 @@ function updateClock(){
 function studentById(id){ for(var i=0;i<STUDENTS.length;i++){ if(STUDENTS[i].id===id) return STUDENTS[i]; } return STUDENTS[0]; }
 function planList(sid, dk){ return (studentById(sid).days[dk] || []); }
 function dayStat(sid, ds, dk){
-  var list = planList(sid, dk), done = 0;
-  for(var i=0;i<list.length;i++){ if(isOn(pKey(sid, ds, i))) done++; }
-  return {done:done, total:list.length};
+  var list = planList(sid, dk), done = 0, total = 0;
+  for(var i=0;i<list.length;i++){
+    if(!itemActive(sid, dk, i, ds)) continue;
+    total++;
+    if(isOn(pKey(sid, ds, i))) done++;
+  }
+  return {done:done, total:total};
 }
 function libreList(sid){ var l = S.libre && S.libre[sid]; return Array.isArray(l) ? l : []; }
 function libreStat(sid, ds){
@@ -795,7 +809,11 @@ function bonusVal(sid){ var b = S.bonusPts[sid]; return b ? (Number(b.val)||0) :
 function dayPointDetail(sid, ds, dk, isToday){
   var done = 0, total = 0;
   var plan = planList(sid, dk);
-  for(var i=0;i<plan.length;i++){ total++; if(isOn(pKey(sid, ds, i))) done++; }
+  for(var i=0;i<plan.length;i++){
+    if(!itemActive(sid, dk, i, ds)) continue;
+    total++;
+    if(isOn(pKey(sid, ds, i))) done++;
+  }
   if(isToday){
     if(S.libre && S.libre.date === ds){
       var lb = libreList(sid);
@@ -987,7 +1005,12 @@ function renderPanels(){
 
 function panelHTML(st){
   var dk = selectedDay, ds = dateStr(dateOfDay(dk)), isToday = (ds === todayStr());
-  var plan = planList(st.id, dk);
+  var planAll = planList(st.id, dk);
+  var plan = [], planIdx = [];
+  for(var pi=0;pi<planAll.length;pi++){
+    if(!itemActive(st.id, dk, pi, ds)) continue;
+    plan.push(planAll[pi]); planIdx.push(pi);
+  }
   var ps = dayStat(st.id, ds, dk);
   var ws = weekStat(st.id);
   var todayS = todayStat(st.id);
@@ -1073,7 +1096,7 @@ function panelHTML(st){
     h += '<div class="rest">🌿 ' + (dk==='sun' ? '일요일은 쉬는 날이에요.' : '이 날은 계획된 과제가 없어요.') + '</div>';
   }else{
     for(var j=0;j<plan.length;j++){
-      var pk = pKey(st.id, ds, j), pon = isOn(pk);
+      var pk = pKey(st.id, ds, planIdx[j]), pon = isOn(pk);
       h += '<button class="task' + (pon?' done':'') + '" onclick="toggle(\'' + pk + '\')">' +
            '<span class="box">✓</span><span class="txt">' + esc(plan[j]) + '</span></button>';
     }
