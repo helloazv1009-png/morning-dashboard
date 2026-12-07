@@ -445,7 +445,6 @@ function normalizeMoms(src){
     var v = src[k], p = String(k).split('|');
     if(p.length !== 2) continue;
     var txt = String(v && v.v != null ? v.v : '').replace(/\s+/g, ' ').trim().slice(0, 80);
-    if(!txt) continue;
     out[k] = {v: txt, t: Number(v && v.t) || 0};
   }
   return out;
@@ -933,7 +932,8 @@ function saveMomMemo(sid, val){
   var key = momMemoKey(sid, ds), cur = S.moms[key];
   delete momDraft[sid];
   if(!txt){
-    if(cur){ delete S.moms[key]; saveLocal(); lastSig = ''; render(); queuePush(); }
+    /* 지운 메모도 시각을 남겨 둔다: 다른 기기의 예전 메모가 다시 살아나지 않게 */
+    if(cur && cur.v){ S.moms[key] = {v:'', t:Date.now()}; saveLocal(); lastSig = ''; render(); queuePush(); }
     return;
   }
   if(!cur || cur.v !== txt){ S.moms[key] = {v:txt, t:Date.now()}; }
