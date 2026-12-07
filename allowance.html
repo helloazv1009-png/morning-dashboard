@@ -92,6 +92,88 @@
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
   main{max-width:1120px; margin:0 auto; padding:10px 14px 0}
+  [hidden]{display:none !important}
+
+  /* ---------- 보기 전환 ---------- */
+  .viewtabs{
+    display:flex; gap:4px; background:var(--card); border:1px solid var(--line);
+    border-radius:999px; padding:4px; box-shadow:var(--shadow);
+    max-width:720px; margin:0 auto 12px;
+  }
+  .viewtabs .vtab{
+    flex:1; border:0; background:transparent; border-radius:999px;
+    padding:9px 6px; font-size:12.5px; font-weight:800; color:var(--muted); line-height:1.2;
+  }
+  .viewtabs .vtab.on{background:color-mix(in srgb, var(--r2) 14%, transparent); color:var(--r2)}
+
+  /* ---------- 날짜별 보기 ---------- */
+  .dateview{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:14px 13px 12px; box-shadow:var(--shadow); max-width:720px; margin:0 auto;
+  }
+  .dvhead{padding:0 2px 12px; border-bottom:1px solid var(--line)}
+  .dvtitle{
+    font-family:"Jua",sans-serif; font-size:17px; letter-spacing:-.3px;
+    display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+  }
+  .dvtitle span{font-family:"Pretendard",system-ui,sans-serif; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:0}
+  .dvtotals{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px}
+  .dvt{background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:7px 9px; min-width:0}
+  .dvt i{display:block; font-style:normal; font-size:10.5px; font-weight:800; color:var(--c,var(--muted)); letter-spacing:-.1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .dvt b{display:block; font-family:"Jua",sans-serif; font-weight:400; font-size:16.5px; letter-spacing:-.3px; color:var(--c,var(--text)); margin-top:1px; white-space:nowrap}
+  .dvt b u{text-decoration:none; font-size:11px; margin-left:1px}
+  .dvt.all{background:color-mix(in srgb, var(--text) 5%, var(--card2))}
+  .dvt.all i{color:var(--muted)}
+  .dvt.all b{color:var(--text)}
+  @media (max-width:380px){ .dvt{padding:6px 7px} .dvt b{font-size:14.5px} .dvt i{font-size:9.5px} }
+
+  .dvbars{display:flex; align-items:flex-end; gap:2px; height:46px; padding:12px 2px 0; border-bottom:1px solid var(--line)}
+  .dvbars i{flex:1; min-width:0; border-radius:3px 3px 0 0; background:color-mix(in srgb, var(--r2) 42%, transparent); align-self:flex-end}
+  .dvbars i.e{background:var(--line)}
+  .dvbars i.t{background:var(--r1)}
+  .dvaxis{display:flex; justify-content:space-between; font-size:9.5px; font-weight:800; color:var(--muted); padding:4px 2px 0}
+
+  .daycols{
+    display:grid; grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr); gap:4px;
+    padding:10px 4px 4px; font-size:10.5px; font-weight:800; color:var(--muted); text-align:right;
+  }
+  .daycols span:first-child{text-align:left}
+  .dayrow{
+    display:grid; grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr); gap:4px; align-items:center;
+    width:100%; border:0; background:transparent; color:inherit; text-align:right;
+    padding:9px 4px; border-bottom:1px solid var(--line); border-radius:9px;
+  }
+  .dayrow:active{background:var(--card2)}
+  @media (hover:hover){ .dayrow:hover{background:var(--card2)} }
+  .dayrow.today{background:color-mix(in srgb, var(--r2) 7%, transparent)}
+  .dayrow .dday{text-align:left; font-family:"Jua",sans-serif; font-size:15px; color:var(--text); line-height:1.1; display:flex; align-items:baseline; gap:3px; white-space:nowrap}
+  .dayrow .dday b{font-weight:400}
+  .dayrow .dday i{font-style:normal; font-size:10.5px; color:var(--muted)}
+  .dayrow.today .dday b{color:var(--r2)}
+  .dayrow .dn{font-family:"Jua",sans-serif; font-size:14px; color:var(--muted); letter-spacing:-.2px}
+  .dayrow .dn.k2{color:var(--r2)}
+  .dayrow .dn.k1{color:var(--r1)}
+  .dayrow .dn.neg{color:var(--minus)}
+  .dayrow .dt{font-family:"Jua",sans-serif; font-size:15px; color:var(--text); letter-spacing:-.3px}
+  .dayrow .dt.neg{color:var(--minus)}
+  .ddetail{padding:2px 6px 10px 46px; border-bottom:1px solid var(--line); background:color-mix(in srgb, var(--card2) 65%, transparent)}
+  .ddk{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--c); margin-top:8px}
+  .ddk em{font-family:"Jua",sans-serif; font-style:normal; font-weight:400; font-size:13px; color:var(--text); margin-left:auto}
+  .ddl{display:grid; grid-template-columns:minmax(0,1fr) 32px 62px; gap:5px; padding:3px 0; font-size:12px; color:var(--text)}
+  .ddl .ddn{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .ddl .dds{color:var(--muted); font-size:10.5px; font-weight:700}
+  .ddl .ddc{text-align:right; color:var(--muted); font-weight:700; font-size:11px}
+  .ddl .dda{text-align:right; font-family:"Jua",sans-serif; font-size:13px}
+  .ddl .dda.neg{color:var(--minus)}
+
+  .dvhint{font-size:12px; color:var(--muted); font-weight:650; line-height:1.55; padding:14px 4px 16px; text-align:center}
+
+  .resid{margin-top:12px; border:1px dashed var(--line); border-color:color-mix(in srgb, var(--muted) 34%, var(--line)); border-radius:14px; background:var(--card2); padding:9px 11px}
+  .resid .rhead{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; border:0; background:transparent; color:var(--text); padding:0; text-align:left}
+  .resid .rtitle{font-size:12px; font-weight:800; color:var(--muted)}
+  .resid .rsum{font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap}
+  .resid .ddetail{background:transparent; border:0; padding:0 2px 2px}
+  .resid .rnote{margin:8px 0 0; font-size:10.5px; color:var(--muted); line-height:1.5; font-weight:650}
 
   /* ---------- summary ---------- */
   .sumwrap{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -373,8 +455,13 @@
 <div class="syncrow" id="sync"><span class="dot"></span><span id="syncText">불러오는 중…</span><button class="refbtn" id="refBtn" aria-label="새로고침">↻</button></div>
 
 <main>
+  <div class="viewtabs" id="viewTabs" role="tablist" aria-label="보기 전환">
+    <button type="button" class="vtab on" data-view="earn" role="tab" aria-selected="true">✅ 적립하기</button>
+    <button type="button" class="vtab" data-view="date" role="tab" aria-selected="false">📅 날짜별 보기</button>
+  </div>
   <section class="sumwrap" id="summary" aria-label="이번 달 총 적립 용돈"></section>
   <section class="kids" id="kids"></section>
+  <section class="dateview" id="dateView" aria-label="날짜별 적립 금액" hidden></section>
   <section class="report" id="report"></section>
 </main>
 
@@ -494,7 +581,7 @@
    *  값 저장소 (이 기기 사본) — 꺼 두어도 남아 있는 백업
    * ------------------------------------------------------------------ */
   var LS_KEY = "allowanceBoard.v1";
-  var S = { cells:{}, custom:{}, settled:{}, days:{} };
+  var S = { cells:{}, custom:{}, settled:{}, days:{}, daily:{} };
 
   function loadLocal(){
     var raw = lsGet(LS_KEY);
@@ -534,12 +621,20 @@
           }
         }
       }
+      if(d.daily && typeof d.daily === "object"){
+        for(var dnk in d.daily){
+          var dnv = d.daily[dnk];
+          if(dnv && typeof dnv === "object" && isFinite(Number(dnv.n))){
+            S.daily[dnk] = { n: clampN(dnv.n), t: Number(dnv.t)||0 };
+          }
+        }
+      }
     } catch(e){}
   }
   function saveLocal(){
     try {
       lsSet(LS_KEY, JSON.stringify({
-        cells:S.cells, custom:S.custom, settled:S.settled, days:S.days, savedAt:Date.now()
+        cells:S.cells, custom:S.custom, settled:S.settled, days:S.days, daily:S.daily, savedAt:Date.now()
       }));
     } catch(e){}
   }
@@ -638,6 +733,25 @@
     S.days[k] = { n: clampN(cur + Number(delta || 0)), t: nextT() };
     saveLocal();
   }
+  /* 날짜별 항목 횟수 (고양이 화장실은 days 에 따로 남는다) */
+  function dayItemKey(day, kid, id){ return day+"|"+kid+"|"+id; }
+  function getDayItem(day, kid, id){
+    var c = S.daily[dayItemKey(day, kid, id)];
+    return c ? clampN(c.n) : 0;
+  }
+  function bumpDayItem(day, kid, id, delta){
+    var k = dayItemKey(day, kid, id);
+    var cur = S.daily[k] ? clampN(S.daily[k].n) : 0;
+    S.daily[k] = { n: clampN(cur + Number(delta || 0)), t: nextT() };
+    saveLocal();
+  }
+  function dropDayItems(m, kid, id){
+    for(var k in S.daily){
+      var p = k.split("|");
+      if(p.length > 2 && p[0].slice(0, 7) === m && p[1] === kid && p[2] === id) delete S.daily[k];
+    }
+    saveLocal();
+  }
   /* 이번 달(오늘) 화면에서만 잠금이 걸린다 · 지난 달 기록은 자유롭게 고칠 수 있다 */
   var DAYPASS = dayStr();
   function checkDayRollover(){
@@ -690,6 +804,213 @@
       else if(a < 0){ minusSum += a*n; minusCnt += n; }
     }
     return {plusSum:plusSum, minusSum:minusSum, plusCnt:plusCnt, minusCnt:minusCnt, net:plusSum+minusSum};
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  날짜별 보기
+   * ------------------------------------------------------------------ */
+  var viewMode = "earn";
+  try {
+    var savedView = window.sessionStorage.getItem("allow_view_mode");
+    if(savedView === "date" || savedView === "earn") viewMode = savedView;
+  } catch(e){}
+  var openDays = {};
+
+  var WD = ["일","월","화","수","목","금","토"];
+  function dayNumber(day){ return Number(day.slice(8, 10)); }
+  function dayDow(day){
+    var p = day.split("-");
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay();
+  }
+  function monthDayList(m){
+    var p = m.split("-");
+    var last = new Date(Number(p[0]), Number(p[1]), 0).getDate(), out = [];
+    for(var d = 1; d <= last; d++) out.push(m + "-" + pad2(d));
+    return out;
+  }
+  function kidByCode(code){
+    for(var i = 0; i < KIDS.length; i++){ if(KIDS[i].code === code) return KIDS[i]; }
+    return KIDS[0];
+  }
+  function stampHint(t){
+    if(!t) return "";
+    var d = new Date(Number(t));
+    if(isNaN(d.getTime())) return "";
+    return (d.getMonth() + 1) + "/" + d.getDate();
+  }
+  function savedSign(sum){
+    return sum > 0 ? "+" : (sum < 0 ? "−" : "");
+  }
+
+  /* 한 아이의 이번 달 날짜별 기록 + 날짜가 남지 않은 나머지 */
+  function dayRowsFor(kid){
+    var rows = {}, covered = {}, items = itemsFor(kid), k;
+
+    function addLine(day, item, n){
+      if(!n) return;
+      var a = amtOf(item, kid), sum = a * n;
+      var r = rows[day] || (rows[day] = { items:[], plus:0, minus:0 });
+      r.items.push({ name:item.name, n:n, sum:sum });
+      if(sum < 0) r.minus += sum; else r.plus += sum;
+    }
+
+    for(k in S.daily){
+      var p = k.split("|");
+      if(p.length < 3 || p[1] !== kid || p[0].slice(0, 7) !== viewMonth) continue;
+      var it = findItem(kid, p[2]);
+      if(!it) continue;
+      var n = clampN(S.daily[k].n);
+      if(!n) continue;
+      addLine(p[0], it, n);
+      covered[p[2]] = (covered[p[2]] || 0) + n;
+    }
+
+    /* 고양이 화장실은 예전부터 날짜별로 따로 기록되어 있다 */
+    var lit = findItem(kid, LITTER_ID);
+    if(lit){
+      monthDayList(viewMonth).forEach(function(day){
+        var dn = dayCount(kid, day);
+        if(!dn) return;
+        addLine(day, lit, dn);
+        covered[LITTER_ID] = (covered[LITTER_ID] || 0) + dn;
+      });
+    }
+
+    var undated = [], undatedNet = 0;
+    for(var i = 0; i < items.length; i++){
+      var item = items[i];
+      var rest = getCount(viewMonth, kid, item.id) - (covered[item.id] || 0);
+      if(!rest) continue;
+      var a = amtOf(item, kid), sum = a * rest;
+      var cell = S.cells[cellKey(viewMonth, kid, item.id)];
+      undated.push({ name:item.name, n:rest, sum:sum, last:(cell && cell.t) ? cell.t : 0 });
+      undatedNet += sum;
+    }
+    undated.sort(function(x, y){ return y.sum - x.sum; });
+    return { rows:rows, undated:undated, undatedNet:undatedNet };
+  }
+
+  function dayDetailHTML(code, row){
+    if(!row || !row.items.length) return "";
+    var k = kidByCode(code);
+    var lines = row.items.slice().sort(function(a, b){ return b.sum - a.sum; }).map(function(it){
+      return '<div class="ddl"><span class="ddn">' + esc(it.name) + '</span>'
+        + '<span class="ddc">' + it.n + '회</span>'
+        + '<span class="dda' + (it.sum < 0 ? " neg" : "") + '">' + savedSign(it.sum) + fmt(Math.abs(it.sum)) + '</span></div>';
+    }).join("");
+    return '<div class="ddk" style="--c:' + k.color + '">' + k.emoji + ' ' + k.name
+      + '<em>' + fmt(row.plus + row.minus) + '원</em></div>' + lines;
+  }
+
+  function undatedHTML(code, list, net){
+    if(!list.length) return "";
+    var k = kidByCode(code);
+    var lines = list.map(function(it){
+      var hint = it.last ? ' <span class="dds">· 마지막 기록 ' + stampHint(it.last) + '</span>' : '';
+      return '<div class="ddl"><span class="ddn">' + esc(it.name) + hint + '</span>'
+        + '<span class="ddc">' + it.n + '회</span>'
+        + '<span class="dda' + (it.sum < 0 ? " neg" : "") + '">' + savedSign(it.sum) + fmt(Math.abs(it.sum)) + '</span></div>';
+    }).join("");
+    return '<div class="ddk" style="--c:' + k.color + '">' + k.emoji + ' ' + k.name
+      + '<em>' + fmt(net) + '원</em></div>' + lines;
+  }
+
+  function renderDateView(){
+    var days = monthDayList(viewMonth);
+    var data = {};
+    KIDS.forEach(function(k){ data[k.code] = dayRowsFor(k.code); });
+
+    var html = '<div class="dvhead">'
+      + '<div class="dvtitle">📅 날짜별 적립<span>' + monthLabel(viewMonth) + '</span></div>'
+      + '<div class="dvtotals">';
+    var sumAll = 0;
+    KIDS.forEach(function(k){
+      var t = kidTotals(k.code);
+      sumAll += t.net;
+      html += '<div class="dvt" style="--c:' + k.color + '"><i>' + k.emoji + ' ' + k.name + '</i><b>'
+        + fmt(t.net) + '<u>원</u></b></div>';
+    });
+    html += '<div class="dvt all"><i>두 아이 합계</i><b>' + fmt(sumAll) + '<u>원</u></b></div>';
+    html += '</div></div>';
+
+    /* 날짜별 합계 막대 */
+    var perDay = {}, maxV = 0;
+    days.forEach(function(d){
+      var v = 0;
+      KIDS.forEach(function(k){
+        var r = data[k.code].rows[d];
+        if(r) v += r.plus + r.minus;
+      });
+      perDay[d] = v;
+      if(v > maxV) maxV = v;
+    });
+    if(maxV > 0){
+      html += '<div class="dvbars">';
+      days.forEach(function(d){
+        var v = perDay[d];
+        var h = v > 0 ? Math.max(9, Math.round(v / maxV * 100)) : 0;
+        var cls = (v > 0 ? "" : " e") + (d === dayStr() ? " t" : "");
+        html += '<i class="' + cls.trim() + '" style="height:' + (h || 3) + '%"></i>';
+      });
+      html += '</div>';
+      html += '<div class="dvaxis"><span>' + Number(viewMonth.split("-")[1]) + '/1</span><span>' + days.length + '일</span></div>';
+    }
+
+    html += '<div class="daycols"><span>날짜</span><span>🐻 단희</span><span>🐰 단영</span><span>합계</span></div>';
+
+    var list = days.filter(function(d){ return !!(data.r2.rows[d] || data.r1.rows[d]); }).reverse();
+    if(!list.length){
+      html += '<div class="dvhint">' + (viewMonth === TODAY_M
+        ? '이번 달은 아직 날짜별 기록이 없어요.<br>‘적립하기’에서 ＋ 를 누르면 그날 날짜에 차곡차곡 쌓여요.'
+        : '이 달은 날짜별 기록이 없어요.<br>날짜별 기록은 이번 달부터 쌓여서, 예전 값은 ‘날짜가 남지 않은 기록’에 모았어요.')
+        + '</div>';
+    }
+    list.forEach(function(d){
+      var r2 = data.r2.rows[d], r1 = data.r1.rows[d];
+      var v2 = r2 ? r2.plus + r2.minus : 0;
+      var v1 = r1 ? r1.plus + r1.minus : 0;
+      var tot = v2 + v1, open = !!openDays[d], isToday = (d === dayStr());
+      html += '<button type="button" class="dayrow' + (isToday ? " today" : "") + '" data-day="' + d + '" aria-expanded="' + (open ? "true" : "false") + '">'
+        + '<span class="dday"><b>' + dayNumber(d) + '</b><i>' + WD[dayDow(d)] + (open ? " ▴" : " ▾") + '</i></span>'
+        + '<span class="dn' + (v2 > 0 ? " k2" : (v2 < 0 ? " neg" : "")) + '">' + (v2 ? fmt(v2) : "–") + '</span>'
+        + '<span class="dn' + (v1 > 0 ? " k1" : (v1 < 0 ? " neg" : "")) + '">' + (v1 ? fmt(v1) : "–") + '</span>'
+        + '<span class="dt' + (tot < 0 ? " neg" : "") + '">' + fmt(tot) + '</span>'
+        + '</button>';
+      if(open) html += '<div class="ddetail">' + dayDetailHTML("r2", r2) + dayDetailHTML("r1", r1) + '</div>';
+    });
+
+    var u2 = data.r2.undated, u1 = data.r1.undated;
+    if(u2.length || u1.length){
+      var ukey = "undated:" + viewMonth;
+      if(!(ukey in openDays)) openDays[ukey] = list.length === 0;
+      var uopen = !!openDays[ukey];
+      var sums = [];
+      if(data.r2.undatedNet) sums.push('🐻 ' + fmt(data.r2.undatedNet));
+      if(data.r1.undatedNet) sums.push('🐰 ' + fmt(data.r1.undatedNet));
+      html += '<div class="resid">'
+        + '<button type="button" class="rhead" data-day="' + ukey + '" aria-expanded="' + (uopen ? "true" : "false") + '">'
+        +   '<span class="rtitle">🗂️ 날짜가 남지 않은 기록 ' + (uopen ? "▴" : "▾") + '</span>'
+        +   '<span class="rsum">' + sums.join(" · ") + '</span>'
+        + '</button>';
+      if(uopen){
+        html += '<div class="ddetail">' + undatedHTML("r2", u2, data.r2.undatedNet) + undatedHTML("r1", u1, data.r1.undatedNet)
+          + '<p class="rnote">날짜별 기록이 생기기 전(종이 보드·예전 기록)에 쌓인 금액이에요. 한 달 합계로만 저장되어 있어 날짜를 나눌 수 없어요. 위 날짜별 합계에 이 금액을 더하면 이번 달 총액과 같아요.'
+          + (u2.concat(u1).some(function(x){ return x.last; }) ? ' ‘마지막 기록’은 그 항목을 마지막으로 저장한 때예요.' : '')
+          + '</p></div>';
+      }
+      html += '</div>';
+    }
+
+    $("#dateView").innerHTML = html;
+  }
+
+  function renderTabs(){
+    var tabs = document.querySelectorAll("#viewTabs .vtab");
+    for(var i = 0; i < tabs.length; i++){
+      var on = tabs[i].getAttribute("data-view") === viewMode;
+      tabs[i].classList.toggle("on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
   }
 
   /* ------------------------------------------------------------------ *
@@ -878,9 +1199,22 @@
   function renderAll(){
     rememberMonth();
     renderMonthBar();
-    renderSummary();
-    renderKids(true);
-    renderReport();
+    renderTabs();
+    var dateMode = viewMode === "date";
+    $("#summary").hidden = dateMode;
+    $("#kids").hidden = dateMode;
+    $("#report").hidden = dateMode;
+    $("#dateView").hidden = !dateMode;
+    $("#foot").textContent = dateMode
+      ? "＋ 로 적립할 때마다 그날 날짜에 쌓여요 · 날짜를 누르면 그날 어떤 항목으로 얼마를 받았는지 보여요 · 아이패드·핸드폰 어느 기기에서 눌러도 함께 바뀌어요"
+      : "＋ 를 누를 때마다 횟수와 용돈이 바로 계산돼요 · 🐱 고양이 화장실을 하루 1번 치워야 그날 다른 용돈이 열려요 · 아이패드·핸드폰 어느 기기에서 눌러도 몇 초 안에 함께 바뀌어요";
+    if(dateMode){
+      renderDateView();
+    } else {
+      renderSummary();
+      renderKids(true);
+      renderReport();
+    }
   }
 
   /* 숫자만 다시 그리기 (구조·입력값 유지) */
@@ -931,7 +1265,7 @@
   var lastRemote = {cells:{}, custom:{}, settled:{}, days:{}};
 
   function normalizeRemote(d){
-    var out = {cells:{}, custom:{}, settled:{}, days:{}};
+    var out = {cells:{}, custom:{}, settled:{}, days:{}, daily:{}};
     if(!d || typeof d !== "object") return out;
     if(d.cells && typeof d.cells === "object"){
       for(var k in d.cells){
@@ -965,6 +1299,15 @@
         out.days[dk] = { n: clampN(dn), t: Number(dv.t)||0 };
       }
     }
+    if(d.daily && typeof d.daily === "object"){
+      for(var dnk in d.daily){
+        var dnv = d.daily[dnk];
+        if(!dnv || typeof dnv !== "object") continue;
+        var dnn = Number(dnv.n);
+        if(!isFinite(dnn)) continue;
+        out.daily[dnk] = { n: clampN(dnn), t: Number(dnv.t)||0 };
+      }
+    }
     return out;
   }
 
@@ -986,6 +1329,10 @@
       a = S.days[k]; b = rem.days[k];
       if(!a || (Number(a.t)||0) < (Number(b.t)||0)){ S.days[k] = {n:b.n, t:b.t}; changed = true; }
     }
+    for(k in rem.daily){
+      a = S.daily[k]; b = rem.daily[k];
+      if(!a || (Number(a.t)||0) < (Number(b.t)||0)){ S.daily[k] = {n:b.n, t:b.t}; changed = true; }
+    }
     return changed;
   }
 
@@ -1005,6 +1352,10 @@
     }
     for(k in S.days){
       a = S.days[k]; b = rem.days[k];
+      if(!b || (Number(a.t)||0) > (Number(b.t)||0)) return true;
+    }
+    for(k in S.daily){
+      a = S.daily[k]; b = rem.daily[k];
       if(!b || (Number(a.t)||0) > (Number(b.t)||0)) return true;
     }
     return false;
@@ -1038,7 +1389,9 @@
     for(k in S.settled) settled[k] = { v:S.settled[k].v, t:S.settled[k].t };
     var days = {};
     for(k in S.days) days[k] = { n:S.days[k].n, t:S.days[k].t };
-    return { schema:1, cells:cells, custom:custom, settled:settled, days:days, updatedAt:new Date().toISOString() };
+    var daily = {};
+    for(k in S.daily) daily[k] = { n:S.daily[k].n, t:S.daily[k].t };
+    return { schema:2, cells:cells, custom:custom, settled:settled, days:days, daily:daily, updatedAt:new Date().toISOString() };
   }
 
   function pushWith(){
@@ -1176,6 +1529,27 @@
   document.addEventListener("click", function(e){
     var t = e.target;
 
+    /* 보기 전환 */
+    var vtab = t.closest ? t.closest(".vtab") : null;
+    if(vtab){
+      var want = vtab.getAttribute("data-view");
+      if(want !== viewMode){
+        viewMode = want;
+        try { window.sessionStorage.setItem("allow_view_mode", viewMode); } catch(e){}
+        renderAll();
+      }
+      return;
+    }
+
+    /* 날짜별 보기·날짜 펼치기 */
+    var dayBtn = t.closest ? t.closest("[data-day]") : null;
+    if(dayBtn){
+      var dk = dayBtn.getAttribute("data-day");
+      openDays[dk] = !openDays[dk];
+      renderDateView();
+      return;
+    }
+
     /* + / − */
     var stepBtn = t.closest ? t.closest("[data-step]") : null;
     if(stepBtn){
@@ -1193,6 +1567,8 @@
       var next = clampN(cur + step);
       if(next === cur) return;
       setCount(viewMonth, kid, id, next);
+      /* 이번 달 버튼은 그날 날짜에도 함께 쌓인다 */
+      if(viewMonth === TODAY_M && id !== LITTER_ID) bumpDayItem(dayStr(), kid, id, step);
       if(id === LITTER_ID && gateOn()){
         bumpDay(kid, step);
         renderKids(true);
@@ -1326,6 +1702,7 @@
       var list = getCustom(kid).filter(function(x){ return x.id !== id; });
       setCustom(kid, list);
       delete S.cells[cellKey(viewMonth, kid, id)];
+      dropDayItems(viewMonth, kid, id);
       saveLocal();
       renderKids(true);
       refreshNumbers();
@@ -1369,6 +1746,7 @@
     list.push({id:id, name:name, amount:sign*Math.round(raw)});
     setCustom(kid, list);
     setCount(viewMonth, kid, id, 1);
+    if(viewMonth === TODAY_M) bumpDayItem(dayStr(), kid, id, 1);
 
     renderKids(true);
     refreshNumbers();
