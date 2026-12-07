@@ -138,6 +138,27 @@
   .delconfirm .yes{background:#e05353; color:#fff}
   .delconfirm .no{background:#fff; color:#7b8496; border:1px solid #eef2f7}
 
+  /* ── 엄마 확인 (리브르 숙제) ── */
+  .momcard{margin:0 0 12px; background:#fff; border-radius:22px; padding:12px 13px 13px; box-shadow:var(--shadow)}
+  .momcard .mh{display:flex; align-items:center; gap:7px; font-size:14px; font-weight:900; letter-spacing:-.4px; margin-bottom:10px}
+  .momcard .mh .mdate{margin-left:auto; font-size:11.5px; font-weight:850; color:var(--muted)}
+  .momcard .mh .mcnt{font-size:11px; font-weight:900; color:#b06d12; background:#fff6e3; border-radius:99px; padding:3px 8px}
+  .moms{display:grid; grid-template-columns:1fr; gap:9px}
+  .momitem{--a:var(--danhee); --asoft:var(--danhee-soft); background:var(--asoft); border-radius:16px; padding:9px 10px 10px}
+  .momitem[data-sid="danyeong"]{--a:var(--danyeong); --asoft:var(--danyeong-soft)}
+  .mombtn{display:flex; width:100%; align-items:center; gap:10px; text-align:left; background:#fff; border:1.5px solid #eef2f7; border-radius:13px; padding:9px 11px; font-size:14.5px; font-weight:800; color:var(--ink); transition:.15s}
+  .mombtn:active{transform:scale(.985)}
+  .mombtn .box{width:22px; height:22px; border-radius:7px; border:2px solid #d6dde8; display:grid; place-items:center; font-size:12px; font-weight:900; color:transparent; flex:0 0 auto; transition:.15s}
+  .mombtn .txt{flex:1; min-width:0}
+  .mombtn .who{font-size:10.5px; font-weight:850; color:var(--a); display:block; margin-bottom:1px}
+  .mombtn.done{background:var(--asoft); border-color:transparent; color:var(--muted)}
+  .mombtn.done .box{background:var(--a); border-color:var(--a); color:#fff}
+  .mombtn.done .txt{text-decoration:line-through; text-decoration-thickness:1.5px}
+  .mominput{width:100%; margin-top:7px; border:1.5px solid #e6ecf4; background:#fff; border-radius:11px; padding:8px 11px; font-family:inherit; font-size:16px; font-weight:700; color:var(--ink); -webkit-user-select:text; user-select:text}
+  .mominput::placeholder{color:#b3bcc9; font-weight:700; font-size:13px}
+  .mominput:focus{outline:none; border-color:var(--a)}
+  @media (min-width:900px){ .moms{grid-template-columns:1fr 1fr; gap:12px} }
+
   /* ── 포인트 · 공부 시간 ── */
   .pmain{min-width:0; flex:1 1 auto}
   .pbadge{flex:0 0 auto; text-align:right; background:linear-gradient(135deg,#fff8ea,#ffeaca); border:1.5px solid #ffe1b4; border-radius:16px; padding:7px 11px 8px}
@@ -241,6 +262,7 @@
   </div>
 
   <div class="daytabs" id="daytabs"></div>
+  <div class="momcard" id="momcard" aria-label="엄마 확인 리브르 숙제"></div>
   <div class="grid" id="grid"></div>
   <div class="stats" id="stats"></div>
 </div>
@@ -329,10 +351,11 @@ var LIBRE_DEFAULT = {
 };
 
 /* ── 상태 ── */
-var S = { items:{}, libre:LIBRE_DEFAULT, extras:{danhee:{list:[],t:0}, danyeong:{list:[],t:0}}, sessions:{}, bonusPts:{danhee:{val:0,t:0}, danyeong:{val:0,t:0}} };
+var S = { items:{}, libre:LIBRE_DEFAULT, extras:{danhee:{list:[],t:0}, danyeong:{list:[],t:0}}, sessions:{}, bonusPts:{danhee:{val:0,t:0}, danyeong:{val:0,t:0}}, moms:{} };
 var lastRemote = {};
 var lastRemoteSessions = {};
 var lastRemoteBonus = {};
+var lastRemoteMoms = {};
 var lastSig = '';
 var pulling = false;
 var pushTimer = null;
@@ -367,7 +390,7 @@ function isOn(k){ var v=S.items[k]; return !!(v && v.c); }
 
 /* ── 로컬 저장 ── */
 function saveLocal(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify({items:S.items, libre:S.libre, extras:S.extras, sessions:S.sessions, bonusPts:S.bonusPts, savedAt:Date.now()})); }catch(e){}
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({items:S.items, libre:S.libre, extras:S.extras, sessions:S.sessions, bonusPts:S.bonusPts, moms:S.moms, savedAt:Date.now()})); }catch(e){}
 }
 function loadLocal(){
   try{
@@ -398,10 +421,31 @@ function loadLocal(){
         if(b && typeof b === 'object'){ S.bonusPts[sid] = {val:Number(b.val)||0, t:Number(b.t)||0}; }
       });
     }
+    if(d && d.moms && typeof d.moms === 'object'){ S.moms = normalizeMoms(d.moms); }
   }catch(e){}
 }
 
-/* ── 원격 ── */
+/* ── 엄마 확인(리브르 숙제) ── */
+function momKey(sid, ds){ return 'm|'+sid+'|'+ds; }
+function momMemoKey(sid, ds){ return sid+'|'+ds; }
+function normalizeMoms(src){
+  var out = {};
+  if(!src || typeof src !== 'object') return out;
+  for(var k in src){
+    var v = src[k], p = String(k).split('|');
+    if(p.length !== 2) continue;
+    var txt = String(v && v.v != null ? v.v : '').replace(/\s+/g, ' ').trim().slice(0, 80);
+    if(!txt) continue;
+    out[k] = {v: txt, t: Number(v && v.t) || 0};
+  }
+  return out;
+}
+function momMemo(sid, ds){
+  var m = S.moms[momMemoKey(sid, ds)];
+  return m ? m.v : '';
+}
+
+/* ── 원격 ── */ */
 function normalize(d){
   var items = {};
   if(d && d.items && typeof d.items === 'object'){
@@ -444,7 +488,7 @@ function normalize(d){
       if(b && typeof b === 'object'){ bonusPts[sid] = {val:Number(b.val)||0, t:Number(b.t)||0}; }
     });
   }
-  return {items:items, libre:libre, extras:extras, sessions:sessions, bonusPts:bonusPts};
+  return {items:items, libre:libre, extras:extras, sessions:sessions, bonusPts:bonusPts, moms:normalizeMoms(d && d.moms)};
 }
 function mergeSessions(src){
   if(!src) return;
@@ -470,6 +514,14 @@ function mergeExtras(src){
     if(r.t > (l.t||0)) S.extras[sid] = {list:r.list, t:r.t};
   });
 }
+function mergeMoms(src){
+  if(!src) return;
+  for(var k in src){
+    var b = src[k], a = S.moms[k];
+    if(!b) continue;
+    if(!a || (Number(b.t)||0) > (Number(a.t)||0)) S.moms[k] = {v:b.v, t:Number(b.t)||0};
+  }
+}
 function fetchRemote(){
   return fetch(CFG.read + '?t=' + Date.now(), {cache:'no-store'}).then(function(r){
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -493,10 +545,12 @@ function pull(quiet){
     mergeExtras(rem.extras);
     mergeSessions(rem.sessions);
     mergeBonus(rem.bonusPts);
+    mergeMoms(rem.moms);
     lastRemote = {};
     for(var k in rem.items) lastRemote[k] = rem.items[k];
     lastRemoteSessions = rem.sessions || {};
     lastRemoteBonus = rem.bonusPts || {};
+    lastRemoteMoms = rem.moms || {};
     saveLocal();
     render();
     var dirty = false;
@@ -516,6 +570,12 @@ function pull(quiet){
         if(!b || (Number(a.t)||0) > (Number(b.t)||0)) dirty = true;
       });
     }
+    if(!dirty){
+      for(var mk in S.moms){
+        var rm = lastRemoteMoms[mk];
+        if(!rm || (Number(S.moms[mk].t)||0) > (Number(rm.t)||0)){ dirty = true; break; }
+      }
+    }
     if(dirty) return pushWith(rem);
     setSync('ok');
   }).catch(function(){
@@ -534,6 +594,7 @@ function pushWith(base){
     mergeExtras(fresh.extras);
     mergeSessions(fresh.sessions);
     mergeBonus(fresh.bonusPts);
+    mergeMoms(fresh.moms);
     var items = {};
     for(var k in S.items){
       var l = S.items[k], r = (fresh.items || {})[k];
@@ -573,7 +634,17 @@ function pushWith(base){
       var b3 = (fresh.bonusPts || {})[sid];
       bonusPts[sid] = (!b3 || (Number(a3.t)||0) >= (Number(b3.t)||0)) ? {val:Number(a3.val)||0, t:Number(a3.t)||0} : {val:Number(b3.val)||0, t:Number(b3.t)||0};
     });
-    var payload = {schema:1, items:items, libre:S.libre, extras:S.extras, sessions:sessions, bonusPts:bonusPts, updatedAt:new Date().toISOString()};
+    /* 엄마 확인 메모 병합 (최근 60일만) */
+    var moms = {}, mcut = Date.now() - 60*86400000;
+    for(var mk in S.moms){ moms[mk] = S.moms[mk]; }
+    for(var mk2 in (fresh.moms || {})){
+      if(!moms[mk2] || (Number(fresh.moms[mk2].t)||0) > (Number(moms[mk2].t)||0)) moms[mk2] = fresh.moms[mk2];
+    }
+    for(var mk3 in moms){
+      var mts = Date.parse(String(mk3).split('|')[1] + 'T00:00:00');
+      if(isFinite(mts) && mts < mcut) delete moms[mk3];
+    }
+    var payload = {schema:1, items:items, libre:S.libre, extras:S.extras, sessions:sessions, bonusPts:bonusPts, moms:moms, updatedAt:new Date().toISOString()};
     var body = JSON.stringify(payload);
     return fetch(CFG.write, {
       method:'PUT',
@@ -585,12 +656,15 @@ function pushWith(base){
       S.items = items;
       S.sessions = sessions;
       S.bonusPts = bonusPts;
+      S.moms = moms;
       lastRemote = {};
       for(var k3 in items) lastRemote[k3] = items[k3];
       lastRemoteSessions = {};
       for(var sk3 in sessions) lastRemoteSessions[sk3] = sessions[sk3];
       lastRemoteBonus = {};
       ['danhee','danyeong'].forEach(function(sid){ lastRemoteBonus[sid] = bonusPts[sid]; });
+      lastRemoteMoms = {};
+      for(var mk4 in moms) lastRemoteMoms[mk4] = moms[mk4];
       saveLocal();
       setSync('ok');
       mirrorPut(body);
@@ -612,7 +686,7 @@ function queuePush(){
   pushTimer = setTimeout(function(){
     if(pulling){ queuePush(); return; }
     pulling = true; setSync('busy','저장 중');
-    pushWith({items:{},libre:null,extras:null,sessions:{},bonusPts:null}).then(function(){ pulling=false; schedulePoll(); });
+    pushWith({items:{},libre:null,extras:null,sessions:{},bonusPts:null,moms:null}).then(function(){ pulling=false; schedulePoll(); });
   }, 350);
 }
 
@@ -803,6 +877,59 @@ function weekStats(sid){
 }
 
 /* ── 렌더 ── */
+var momDraft = {};
+function momCheckOn(sid, ds){ return isOn(momKey(sid, ds)); }
+
+function renderMomCard(){
+  var box = document.getElementById('momcard');
+  if(!box) return;
+  var ds = todayStr(), d = todayDate();
+  var label = (d.getMonth()+1) + '/' + d.getDate() + '(' + DAYNAME[dayKeyOf(d)] + ')';
+  var n = 0;
+  for(var i=0;i<STUDENTS.length;i++){ if(momCheckOn(STUDENTS[i].id, ds)) n++; }
+  var ins = box.querySelectorAll('input[data-mom]');
+  for(var j=0;j<ins.length;j++){ if(document.activeElement === ins[j]) momDraft[ins[j].getAttribute('data-mom')] = ins[j].value; }
+  var html = '<div class="mh"><span aria-hidden="true">👩‍👦</span>엄마 확인 · 리브르 숙제' +
+    '<span class="mdate">' + label + '</span><span class="mcnt">' + n + '/' + STUDENTS.length + '</span></div><div class="moms">';
+  for(var q=0;q<STUDENTS.length;q++){
+    var st = STUDENTS[q], on = momCheckOn(st.id, ds);
+    var memo = (momDraft[st.id] != null ? momDraft[st.id] : momMemo(st.id, ds));
+    html += '<div class="momitem" data-sid="' + st.id + '">' +
+      '<button class="mombtn' + (on?' done':'') + '" onclick="toggleMom(\'' + st.id + '\')" aria-pressed="' + on + '">' +
+        '<span class="box">✓</span><span class="txt"><span class="who">' + esc(st.name) + ' · 리브르 숙제</span>' +
+        (on ? '엄마 확인 완료' : '아이 리브르 숙제를 보고 확인했으면 눌러 주세요') + '</span></button>' +
+      '<input class="mominput" data-mom="' + st.id + '" type="text" maxlength="80" value="' + esc(memo) + '" ' +
+        'placeholder="한 줄 메모 (예: 단어시험 3개 틀려서 다시 씀)" ' +
+        'oninput="setMomDraft(\'' + st.id + '\', this.value)" onchange="saveMomMemo(\'' + st.id + '\', this.value)">' +
+      '</div>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+}
+
+function setMomDraft(sid, val){ momDraft[sid] = val; }
+
+function saveMomMemo(sid, val){
+  var ds = todayStr();
+  var txt = String(val == null ? '' : val).replace(/\s+/g, ' ').trim().slice(0, 80);
+  var key = momMemoKey(sid, ds), cur = S.moms[key];
+  delete momDraft[sid];
+  if(!txt){
+    if(cur){ delete S.moms[key]; saveLocal(); lastSig = ''; render(); queuePush(); }
+    return;
+  }
+  if(!cur || cur.v !== txt){ S.moms[key] = {v:txt, t:Date.now()}; }
+  saveLocal(); lastSig = ''; render(); queuePush();
+  toast('메모 저장했어요');
+}
+
+function toggleMom(sid){
+  var ds = todayStr();
+  var before = momCheckOn(sid, ds);
+  toggle(momKey(sid, ds));
+  toast(studentById(sid).name + ' 리브르 숙제 ' + (before ? '확인을 풀었어요' : '엄마 확인 완료 👩‍👦'));
+}
+
 function render(){
   if(!selectedDay) selectedDay = dayKeyOf(todayDate());
   var sig = JSON.stringify(S.items) + '|' + todayStr() + '|' + selectedDay + '|' +
@@ -810,11 +937,13 @@ function render(){
             '|' + JSON.stringify(libreList('danhee')) + JSON.stringify(libreList('danyeong')) +
             '|' + JSON.stringify(S.extras) + '|' + (pendingDel ? pendingDel.sid + pendingDel.id : '') +
             '|' + JSON.stringify(S.sessions) + '|' + JSON.stringify(S.bonusPts) +
+            '|' + JSON.stringify(S.moms) +
             '|' + (pendingReset||'') + '|' + JSON.stringify(bonusInputOpen);
   if(sig === lastSig){ updateClock(); return; }
   lastSig = sig;
   renderTodayLine();
   renderDayTabs();
+  renderMomCard();
   renderPanels();
   renderStats();
   updateClock();

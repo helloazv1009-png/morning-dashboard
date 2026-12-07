@@ -632,6 +632,35 @@
   .bagchip.done .bx::after{content:""; position:absolute; left:3px; top:0; width:5px; height:9px; border:2.5px solid #fff; border-top:0; border-left:0; transform:rotate(40deg)}
   .empty{font-size:14px; font-weight:800; color:var(--ink-2); padding:6px 6px 8px}
 
+  /* ---- 엄마 확인 (리브르 숙제) ---- */
+  .momcard{
+    margin:10px 18px 0; padding:10px 13px 12px; background:var(--card);
+    border:2.5px solid rgba(255,255,255,.95); border-radius:20px; box-shadow:0 6px 18px var(--shadow);
+  }
+  .momcard .mh{display:flex; align-items:center; gap:7px; font-size:14.5px; font-weight:900; color:var(--ink-2); margin:0 2px 8px}
+  .momcard .mh .md{margin-left:auto; font-size:12px; font-weight:800; color:var(--ink-2); opacity:.8}
+  .momrow{display:flex; align-items:center; gap:9px}
+  .momrow + .momrow{margin-top:7px}
+  .momrow .who{font-size:15px; font-weight:900; min-width:42px}
+  .momcheck{
+    flex:1; display:flex; align-items:center; gap:10px; text-align:left;
+    background:rgba(255,255,255,.82); border:2px solid var(--line); border-radius:15px;
+    padding:10px 12px; font-size:14.5px; font-weight:800; color:var(--ink); cursor:pointer;
+    transition:transform .12s ease, background .2s ease, border-color .2s ease;
+  }
+  .momcheck:active{transform:scale(.985)}
+  .momcheck .bx{width:21px; height:21px; border-radius:7px; border:2.5px solid var(--accent); background:#fff; flex:0 0 auto; position:relative}
+  .momcheck .mi{flex:1; min-width:0}
+  .momcheck .mt{display:block; font-size:10.5px; font-weight:800; color:var(--ink-2); opacity:.85; margin-top:2px}
+  .momcheck.done{background:#EAF8F1; border-color:var(--ok); color:var(--ink-2)}
+  .momcheck.done .bx{background:var(--ok); border-color:var(--ok)}
+  .momcheck.done .bx::after{content:""; position:absolute; left:4px; top:1px; width:6px; height:11px; border:3px solid #fff; border-top:0; border-left:0; transform:rotate(40deg)}
+  @media (max-width:760px){
+    .momcard{margin:8px 12px 0; padding:9px 10px 10px}
+    .momrow .who{min-width:38px; font-size:14px}
+    .momcheck{padding:9px 10px; font-size:14px}
+  }
+
   /* ---- 응원 토스트 ---- */
   .praise-toast{
     position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); z-index:120;
@@ -938,6 +967,8 @@
 
 <main class="kids" id="kids"></main>
 
+<section class="momcard" id="momCard" aria-label="엄마 확인 리브르 숙제"></section>
+
 <div class="praise-toast" id="praiseToast" role="status" aria-live="polite"></div>
 
 <div class="pv-pop" id="pvPop" role="menu" aria-label="시간 미리보기">
@@ -1210,7 +1241,7 @@
   /* ===================== 기본값 ===================== */
   function lines(arr){ return arr.join('\n'); }
 
-  var DATA_VERSION = 8; /* 기본값을 바꿀 때마다 올린다 (v2: 학원 시간표 · v3: '리브로'→'리브르' · v4: 얼굴 로션·자기전 준비·웅진 통화·만점왕 3장 · v5: 숙제 타이머 19:00~21:30 · 한 명씩 크게가 기본 · 일러스트 카드 · v6: 단희 월·금 웅진 코어리딩북 · 단영 금 받아쓰기 1-10번 · v7: ⭐ 완료할 때마다 누적되는 스티커 보드 · v8: 단희 수·단영 금 웅진선생님 숙제) */
+  var DATA_VERSION = 9; /* 기본값을 바꿀 때마다 올린다 (v2: 학원 시간표 · v3: '리브로'→'리브르' · v4: 얼굴 로션·자기전 준비·웅진 통화·만점왕 3장 · v5: 숙제 타이머 19:00~21:30 · 한 명씩 크게가 기본 · 일러스트 카드 · v6: 단희 월·금 웅진 코어리딩북 · 단영 금 받아쓰기 1-10번 · v7: ⭐ 완료할 때마다 누적되는 스티커 보드 · v8: 단희 수·단영 금 웅진선생님 숙제 · v9: 👩 엄마 확인(리브르 숙제) 칸) */
 
   var DEFAULT_STATE = {
     version: DATA_VERSION,
@@ -1324,7 +1355,8 @@
         bag: ['물병','알림장·종이','필통','실내화','우산 (비 올 때)']
       }
     ],
-    history: {}
+    history: {},
+    momCheck: {}
   };
 
   /* ===================== 캐릭터 SVG ===================== */
@@ -1463,7 +1495,8 @@
               단영 월 웅진 통화 시간과 만점왕 3장을 반영한다.
      v4 → v6: 단희 월·금에 '웅진 코어리딩북'을 더하고,
               단영 금 '받아쓰기 전부 Test'를 '받아쓰기 1-10번'으로 바꾼다.
-     v7 → v8: 단희 수요일과 단영 금요일에 '웅진선생님 숙제'를 더한다. */
+     v7 → v8: 단희 수요일과 단영 금요일에 '웅진선생님 숙제'를 더한다.
+     v8 → v9: 엄마가 아이들 리브르 숙제를 확인해 체크하는 칸(momCheck)을 만든다. */
   function migrateData(raw, st){
     var v = parseInt(raw && raw.version, 10);
     if(isNaN(v)) v = 1;
@@ -1660,6 +1693,10 @@
       addHomework8(st.kids[0], '수', '웅진선생님 숙제', '웅진');
       addHomework8(st.kids[1], '금', '웅진선생님 숙제', '웅진');
     }
+    if(v < 9){
+      /* v9: 엄마 확인(리브르 숙제) 칸 신설. 저장 구조만 준비하고 표시는 오늘 날짜 기준이다. */
+      if(!st.momCheck || typeof st.momCheck !== 'object') st.momCheck = {};
+    }
   }
 
   function normalizeState(raw){
@@ -1674,6 +1711,23 @@
     if(typeof raw.wakeLock === 'boolean') st.wakeLock = raw.wakeLock;
     if(typeof raw.startTime === 'string') st.startTime = raw.startTime;
     if(raw.history && typeof raw.history === 'object') st.history = raw.history;
+    if(raw.momCheck && typeof raw.momCheck === 'object'){
+      var mc = {}, cutoffMo = new Date(); cutoffMo.setDate(cutoffMo.getDate() - 120);
+      var floorMo = todayKey(cutoffMo);
+      Object.keys(raw.momCheck).forEach(function(dk){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(dk) || dk < floorMo) return;
+        var v = raw.momCheck[dk];
+        if(!v || typeof v !== 'object') return;
+        var row = {};
+        [0, 1].forEach(function(i){
+          var e = v[i] != null ? v[i] : v[String(i)];
+          if(e && typeof e === 'object'){ if(e.c) row[i] = { c: 1, t: Number(e.t) || 0 }; }
+          else if(e === true || e === 1) row[i] = { c: 1, t: 0 };
+        });
+        mc[dk] = row;
+      });
+      st.momCheck = mc;
+    }
     if(Array.isArray(raw.kids)){
       for(var i = 0; i < 2; i++){
         var rk = raw.kids[i];
@@ -1697,7 +1751,6 @@
     st.version = DATA_VERSION;
     return st;
   }
-
   var state = normalizeState(readJSON(STORAGE_KEY, null));
   if(dataMigrated) writeJSON(STORAGE_KEY, state);
   var viewDay = dayKo();
@@ -2713,6 +2766,39 @@
     }
   }
 
+  /* ===================== 엄마 확인 (리브르 숙제) ===================== */
+  function momRow(kidIdx){ return state.momCheck[todayKey()] && state.momCheck[todayKey()][kidIdx]; }
+  function momOn(kidIdx){ var r = momRow(kidIdx); return !!(r && r.c); }
+  function toggleMom(kidIdx){
+    var tk = todayKey();
+    if(!state.momCheck[tk] || typeof state.momCheck[tk] !== 'object') state.momCheck[tk] = {};
+    if(momOn(kidIdx)) delete state.momCheck[tk][kidIdx];
+    else state.momCheck[tk][kidIdx] = { c: 1, t: Date.now() };
+    saveState();
+    renderMom();
+    if(momOn(kidIdx)) stampSound();
+  }
+  function renderMom(){
+    var box = document.getElementById('momCard');
+    if(!box) return;
+    var d = new Date();
+    var label = (d.getMonth() + 1) + '/' + d.getDate() + '(' + dayKo(d) + ')';
+    var n = (momOn(0) ? 1 : 0) + (momOn(1) ? 1 : 0);
+    var html = '<div class="mh"><span aria-hidden="true">👩</span>엄마 확인 · 리브르 숙제' +
+      '<span class="md">' + label + ' · ' + n + '/2</span></div>';
+    [0, 1].forEach(function(i){
+      var on = momOn(i);
+      var row = momRow(i);
+      var when = (on && row && row.t) ? (function(){ var t = new Date(row.t); return pad2(t.getHours()) + ':' + pad2(t.getMinutes()) + ' 확인'; })() : '아이 리브르 숙제를 직접 보고 눌러 주세요';
+      html += '<div class="momrow"><span class="who">' + esc(state.kids[i].name) + '</span>' +
+        '<button class="momcheck' + (on ? ' done' : '') + '" data-act="mom" data-kid="' + i + '" aria-pressed="' + on + '">' +
+        '<span class="bx" aria-hidden="true"></span>' +
+        '<span class="mi">' + (on ? '리브르 숙제 확인 완료' : '리브르 숙제 확인하기') + '<span class="mt">' + when + '</span></span>' +
+        '</button></div>';
+    });
+    box.innerHTML = html;
+  }
+
   /* ===================== 인터랙션 ===================== */
   function toggleCheck(kidIdx, kind, day, text){
     var b = bucket(kidIdx, kind, day);
@@ -2783,6 +2869,12 @@
     }else if(act === 'day'){
       setViewDay(el.getAttribute('data-day'));
     }
+  });
+
+  document.getElementById('momCard').addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-act="mom"]') : null;
+    if(!el) return;
+    toggleMom(parseInt(el.getAttribute('data-kid'), 10) || 0);
   });
 
   (function bindTabs(){
@@ -3256,6 +3348,7 @@
     lastNight = [0, 0];
     renderAffirmation();
     renderKids();
+    renderMom();
     renderStickers();
     renderStickerSettings();
     updateClock();
@@ -3275,6 +3368,7 @@
     checkAutoSection();
     updatePreviewUI();
     renderKids();
+    renderMom();
     updateClock();
     renderHero();
     renderStats();
@@ -3322,6 +3416,8 @@
     setPreview: setPreview,
     get heroText(){ var el = document.getElementById('heroText'); return el ? el.textContent : ''; },
     pickIllust: pickIllust,
+    toggleMom: toggleMom,
+    momOn: momOn,
     sectionWindow: sectionWindow,
     simNow: simNow,
     toggleCheck: toggleCheck,
