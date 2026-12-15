@@ -130,6 +130,7 @@
   .chip.wide{width:100%;min-height:64px;border-radius:16px;}
   .chip.dim{opacity:.42;}
   .pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;min-height:74px;align-items:flex-start;}
+  .pool.empty{min-height:0;}
   .pool.empty::after{content:"위 칸에 블록이 다 올라갔어요";color:#a9b6c6;font-size:13px;font-weight:700;}
   .r-who{--c:var(--who);--b:var(--who-bg);}
   .r-act{--c:var(--act);--b:var(--act-bg);}
@@ -613,9 +614,13 @@
   function renderGuide() {
     var q = current();
     if (!q) return;
+    if (!hintOn) {
+      $('slotGuide').innerHTML = '순서를 생각하며 블록을 올려 보세요';
+      return;
+    }
     var parts = [];
     q.item.roles.forEach(function (r, i) {
-      parts.push('<b>' + (i + 1) + '</b> ' + (hintOn ? ROLE_KO[r] : ''));
+      parts.push('<b>' + (i + 1) + '</b> ' + ROLE_KO[r]);
     });
     $('slotGuide').innerHTML = parts.join(' <span>·</span> ');
   }
@@ -986,8 +991,8 @@
     parts.push({ text: SUBJECTS[B.subj].t, role: 'who' });
     parts.push({ text: verbForm(VERBS[B.verb]), role: 'act' });
     if (B.obj !== null) parts.push({ text: OBJECTS[B.obj], role: 'what' });
-    if (B.place !== null) parts.push({ text: PLACES[B.place], role: 'tail' });
-    if (B.time !== null) parts.push({ text: TIMES[B.time], role: 'tail' });
+    if (B.place !== null) parts.push({ text: PLACES[B.place], role: 'tail', label: '어디서' });
+    if (B.time !== null) parts.push({ text: TIMES[B.time], role: 'tail', label: '언제' });
     return parts;
   }
 
@@ -1017,7 +1022,7 @@
 
     var kr = document.createElement('div');
     kr.className = 'kr';
-    kr.textContent = '이 순서로 읽어요: ' + parts.map(function (p) { return ROLE_SHORT[p.role]; }).join(' → ');
+    kr.textContent = '이 순서로 읽어요: ' + parts.map(function (p) { return p.label || ROLE_SHORT[p.role]; }).join(' → ');
     box.appendChild(kr);
   }
 
