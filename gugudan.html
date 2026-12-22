@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>단영이 구구단 도장판</title>
+<style>
+  /*
+    Look exploration (three distinct physical things):
+    1. A sunny playroom desk-mat & rubber-stamp board (clear sky-blue mat, chunky ivory tiles, vermilion red ink stamps)
+    2. A classroom slate chalkboard (forest green slate, yellow chalk numbers, wooden rail)
+    3. A retro arcade pixel cabinet (dark charcoal glass, neon green & magenta LEDs)
+
+    Chosen: #1 Sunny playroom desk-mat & rubber-stamp board.
+    Why: Danny (초1) is learning 2-9단 and the user asked specifically for a stamp board where passing a dan slams a big "완료" stamp onto it while keeping all 2-9단 visible at once. Clear sky-blue ground (#CBEAFE, night-blue #132238 in dark mode) with crisp rounded ivory tiles and tilted vermilion-red ink stamps (#E11D48 / #DC2626) feels tactile, bright, and unmistakably made for stamping.
+  */
+
+  :root {
+    --bg: #CBEAFE;
+    --bg-dot: #B3DCFA;
+    --surface: #FFFDF7;
+    --surface-2: #F1F8FF;
+    --border: #9ECAEF;
+    --border-strong: #69AEE8;
+    --text: #16304A;
+    --text-muted: #4A6A88;
+    --stamp-red: #DC2626;
+    --stamp-gold: #D97706;
+    --accent: #2563EB;
+    --accent-press: #1D4ED8;
+    --ok: #16A34A;
+    --ok-bg: #DCFCE7;
+    --bad: #E11D48;
+    --bad-bg: #FFE4E6;
+    --yellow: #FACC15;
+    --yellow-ink: #713F12;
+    --shadow-tile: 0 5px 0 rgba(35, 92, 148, 0.20), 0 8px 18px rgba(22, 48, 74, 0.08);
+    --shadow-btn: 0 4px 0 rgba(29, 78, 216, 0.35);
+    --radius-tile: 22px;
+    --radius-pill: 999px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #132238;
+      --bg-dot: #1B3150;
+      --surface: #1D314C;
+      --surface-2: #243C5C;
+      --border: #33537D;
+      --border-strong: #4A74AA;
+      --text: #F0F7FF;
+      --text-muted: #A6C3E0;
+      --stamp-red: #FB7185;
+      --stamp-gold: #FBBF24;
+      --accent: #60A5FA;
+      --accent-press: #3B82F6;
+      --ok: #4ADE80;
+      --ok-bg: #143D28;
+      --bad: #FB7185;
+      --bad-bg: #4A1A26;
+      --yellow: #FDE047;
+      --yellow-ink: #422006;
+      --shadow-tile: 0 5px 0 rgba(5, 12, 24, 0.55), 0 8px 18px rgba(0, 0, 0, 0.28);
+      --shadow-btn: 0 4px 0 rgba(15, 23, 42, 0.65);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    color: var(--text);
+    font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Header */
+  .top-bar {
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    border-radius: 22px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-tile);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .app-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(22px, 5.8vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .stamp-badge {
+    flex-shrink: 0;
+    background: var(--yellow);
+    color: var(--yellow-ink);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 2px solid rgba(113, 63, 18, 0.25);
+    white-space: nowrap;
+  }
+
+  .progress-strip {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+  }
+
+  .slot {
+    height: 28px;
+    border-radius: 10px;
+    border: 2px dashed var(--border-strong);
+    background: var(--surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: transform 0.25s cubic-bezier(.22,1.4,.36,1), background-color 0.2s, border-color 0.2s;
+  }
+
+  .slot.done {
+    border-style: solid;
+    border-color: var(--stamp-red);
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--stamp-red);
+    transform: scale(1.04);
+  }
+
+  .slot.perfect {
+    border-color: var(--stamp-gold);
+    background: rgba(217, 119, 6, 0.18);
+    color: var(--stamp-gold);
+  }
+
+  /* All clear banner */
+  .all-clear-banner {
+    display: none;
+    background: linear-gradient(135deg, #FEF08A, #FDBA74);
+    color: #431407;
+    border: 3px solid #EA580C;
+    border-radius: 20px;
+    padding: 12px 16px;
+    text-align: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 18px;
+    box-shadow: 0 5px 0 rgba(194, 65, 12, 0.28);
+    animation: popIn 0.45s cubic-bezier(.22,1.5,.36,1);
+  }
+
+  .all-clear-banner.show {
+    display: block;
+  }
+
+  /* 2-9단 Stamp Grid */
+  .dan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    flex: 1;
+  }
+
+  @media (min-width: 640px) {
+    .dan-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .dan-card {
+    position: relative;
+    min-height: 122px;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: var(--radius-tile);
+    padding: 14px 12px;
+    box-shadow: var(--shadow-tile);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.12s ease;
+  }
+
+  .dan-card:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 rgba(35, 92, 148, 0.2);
+  }
+
+  .dan-card.passed {
+    border-color: var(--stamp-red);
+  }
+
+  .dan-card.perfect {
+    border-color: var(--stamp-gold);
+  }
+
+  .dan-num {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(32px, 8.5vw, 40px);
+    line-height: 1.05;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .dan-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .dan-score {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  .dan-card.passed .dan-score {
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--stamp-red);
+  }
+
+  .dan-card.perfect .dan-score {
+    background: rgba(217, 119, 6, 0.16);
+    color: var(--stamp-gold);
+  }
+
+  /* Subtle per-dan color accent bar at bottom dot, not side stripe */
+  .dan-dot-row {
+    display: flex;
+    gap: 3px;
+    margin-top: 2px;
+    z-index: 1;
+  }
+
+  .mini-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+
+  .dan-card.passed .mini-dot.filled {
+    background: var(--stamp-red);
+  }
+
+  .dan-card.perfect .mini-dot.filled {
+    background: var(--stamp-gold);
+  }
+
+  /* Tilted rubber stamp mark */
+  .stamp-mark {
+    position: absolute;
+    inset: auto;
+    right: -6px;
+    top: -4px;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 4px double var(--stamp-red);
+    color: var(--stamp-red);
+    background: rgba(255, 253, 247, 0.72);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-16deg);
+    pointer-events: none;
+    z-index: 2;
+    font-family: "Jua", "Pretendard", sans-serif;
+    line-height: 1.0;
+    box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.25);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .stamp-mark {
+      background: rgba(29, 49, 76, 0.78);
+    }
+  }
+
+  .stamp-mark.perfect {
+    border-color: var(--stamp-gold);
+    color: var(--stamp-gold);
+    box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.35);
+  }
+
+  .stamp-mark .st-top {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  .stamp-mark .st-main {
+    font-size: 20px;
+  }
+
+  .stamp-mark.slam {
+    animation: stampSlam 0.5s cubic-bezier(.18,1.5,.35,1);
+  }
+
+  /* Footer controls */
+  .bottom-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    flex: 1;
+    min-width: 180px;
+    min-height: 52px;
+    border-radius: 18px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 19px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow-btn);
+    transition: transform 0.12s ease, background-color 0.15s;
+  }
+
+  .btn-primary:active {
+    transform: translateY(3px);
+    background: var(--accent-press);
+    box-shadow: 0 1px 0 rgba(29, 78, 216, 0.35);
+  }
+
+  .btn-secondary {
+    min-height: 52px;
+    border-radius: 18px;
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 2.5px solid var(--border);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    padding: 10px 16px;
+    box-shadow: 0 3px 0 rgba(35, 92, 148, 0.15);
+    transition: transform 0.12s ease;
+  }
+
+  .btn-secondary:active {
+    transform: translateY(2px);
+  }
+
+  .helper-note {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+  }
+
+  /* Full-screen Overlay Views (Dan Menu / Quiz / Table / Result / Reset Confirm) */
+  .view-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .view-overlay.open {
+    display: flex;
+  }
+
+  .overlay-inner {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .overlay-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .back-btn {
+    min-width: 46px;
+    min-height: 46px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 2.5px solid var(--border);
+    box-shadow: 0 3px 0 rgba(35, 92, 148, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    padding: 0 14px;
+  }
+
+  .back-btn:active {
+    transform: translateY(2px);
+  }
+
+  .overlay-title {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 24px;
+    text-align: center;
+    flex: 1;
+  }
+
+  .quiz-progress-text {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    color: var(--text-muted);
+    min-width: 54px;
+    text-align: right;
+  }
+
+  /* Quiz dots */
+  .q-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .q-dot {
+    width: 24px;
+    height: 12px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .q-dot.current {
+    border-color: var(--accent);
+    background: rgba(37, 99, 235, 0.25);
+    transform: scale(1.1);
+  }
+
+  .q-dot.right {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+
+  .q-dot.wrong {
+    background: var(--bad);
+    border-color: var(--bad);
+  }
+
+  /* Equation Board */
+  .panel {
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: 26px;
+    padding: 20px 16px;
+    box-shadow: var(--shadow-tile);
+  }
+
+  .eq-panel {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 26px 16px 20px;
+  }
+
+  .eq-text {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(46px, 14vw, 68px);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+
+  .eq-text .eq-q {
+    color: var(--accent);
+    display: inline-block;
+    min-width: 1.1em;
+    border-bottom: 5px solid var(--accent);
+  }
+
+  .eq-text .eq-q.revealed-ok {
+    color: var(--ok);
+    border-bottom-color: var(--ok);
+  }
+
+  .eq-text .eq-q.revealed-bad {
+    color: var(--bad);
+    border-bottom-color: var(--bad);
+  }
+
+  .hint-toggle {
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .hint-box {
+    width: 100%;
+    display: none;
+    background: var(--surface-2);
+    border: 2px dashed var(--border-strong);
+    border-radius: 16px;
+    padding: 12px 10px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .hint-box.open {
+    display: block;
+  }
+
+  .hint-sum {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    word-break: keep-all;
+  }
+
+  .dot-groups {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .dot-group {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 4px 6px;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 64px;
+    gap: 3px;
+    justify-content: center;
+  }
+
+  .dot-group span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Answer buttons */
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .choice-btn {
+    min-height: 74px;
+    border-radius: 22px;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    box-shadow: var(--shadow-tile);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(28px, 8vw, 38px);
+    color: var(--text);
+    transition: transform 0.1s ease, background-color 0.15s, border-color 0.15s;
+  }
+
+  .choice-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 rgba(35, 92, 148, 0.2);
+  }
+
+  .choice-btn.right {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: var(--ok);
+    transform: scale(1.03);
+  }
+
+  .choice-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad);
+    color: var(--bad);
+    animation: shake 0.3s ease;
+  }
+
+  .choice-btn:disabled {
+    cursor: default;
+  }
+
+  .feedback-line {
+    min-height: 36px;
+    text-align: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 20px;
+    padding: 4px 0;
+  }
+
+  .feedback-line.ok {
+    color: var(--ok);
+  }
+
+  .feedback-line.bad {
+    color: var(--bad);
+  }
+
+  /* Dan Detail / Table View */
+  .seg-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--surface-2);
+    padding: 6px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+  }
+
+  .seg-tab {
+    min-height: 44px;
+    border-radius: 12px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+
+  .seg-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 0 rgba(35, 92, 148, 0.14);
+  }
+
+  .times-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .times-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 22px;
+    min-height: 48px;
+  }
+
+  .times-row .ans {
+    color: var(--accent);
+    font-size: 24px;
+  }
+
+  .times-row .hidden-ans {
+    background: var(--accent);
+    color: #fff;
+    padding: 2px 12px;
+    border-radius: 10px;
+    font-size: 17px;
+  }
+
+  /* Result Card */
+  .result-panel {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 18px;
+  }
+
+  .big-stamp {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    border: 7px double var(--stamp-red);
+    color: var(--stamp-red);
+    background: rgba(220, 38, 38, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-12deg);
+    font-family: "Jua", "Pretendard", sans-serif;
+    animation: stampSlam 0.55s cubic-bezier(.18,1.55,.35,1);
+    box-shadow: inset 0 0 0 3px rgba(220, 38, 38, 0.18);
+  }
+
+  .big-stamp.perfect {
+    border-color: var(--stamp-gold);
+    color: var(--stamp-gold);
+    background: rgba(217, 119, 6, 0.12);
+    box-shadow: inset 0 0 0 3px rgba(217, 119, 6, 0.25);
+  }
+
+  .big-stamp.retry {
+    border-color: var(--accent);
+    color: var(--accent);
+    border-style: dashed;
+    background: rgba(37, 99, 235, 0.08);
+    transform: rotate(0deg);
+    box-shadow: none;
+    animation: popIn 0.35s ease;
+  }
+
+  .big-stamp .bs-top {
+    font-size: 16px;
+  }
+
+  .big-stamp .bs-main {
+    font-size: 38px;
+    line-height: 1.05;
+  }
+
+  .big-stamp .bs-bot {
+    font-size: 14px;
+  }
+
+  .result-score {
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 28px;
+  }
+
+  .result-msg {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .wrong-summary {
+    width: 100%;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    text-align: left;
+  }
+
+  .wrong-summary h3 {
+    margin: 0 0 8px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    color: var(--bad);
+  }
+
+  .wrong-chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .wrong-chip {
+    background: var(--surface);
+    border: 2px solid var(--bad);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 6px 10px;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 17px;
+  }
+
+  /* Modal dialog (built-in reset confirm) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    width: 100%;
+    max-width: 340px;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-box h3 {
+    margin: 0;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 22px;
+  }
+
+  .modal-box p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .modal-btns {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-danger {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--bad);
+    color: #fff;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 17px;
+  }
+
+  .btn-cancel {
+    flex: 1;
+    min-height: 48px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 17px;
+  }
+
+  @keyframes stampSlam {
+    0% { transform: scale(2.1) rotate(-26deg); opacity: 0; }
+    55% { transform: scale(0.92) rotate(-13deg); opacity: 1; }
+    78% { transform: scale(1.06) rotate(-17deg); }
+    100% { transform: scale(1) rotate(-16deg); }
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+</style>
+</head>
+<body>
+  <div class="app" id="homeView">
+    <header class="top-bar">
+      <div class="title-row">
+        <h1 class="app-title">단영이 구구단 도장판</h1>
+        <span class="stamp-badge" id="totalBadge">0 / 8단</span>
+      </div>
+      <div class="progress-strip" id="progressStrip" aria-label="2단부터 9단 완료 현황"></div>
+    </header>
+
+    <div class="all-clear-banner" id="allClearBanner">
+      우와! 2단부터 9단까지 도장을 모두 쾅! 찍었어요!
+    </div>
+
+    <main class="dan-grid" id="danGrid" aria-label="2단부터 9단 선택"></main>
+
+    <div class="bottom-actions">
+      <button class="btn-primary" id="mixedQuizBtn" type="button">섞어서 10문제 도전</button>
+      <button class="btn-secondary" id="resetOpenBtn" type="button">초기화</button>
+    </div>
+    <p class="helper-note">9문제 중 8문제 이상 맞히면 완료 도장 쾅! · 다 맞히면 황금 도장</p>
+  </div>
+
+  <!-- Dan Study / Start Overlay -->
+  <section class="view-overlay" id="danMenuView" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <button class="back-btn" id="menuBackBtn" type="button">← 뒤로</button>
+        <h2 class="overlay-title" id="menuTitle">2단</h2>
+        <span class="quiz-progress-text" id="menuBestText"></span>
+      </div>
+
+      <div class="seg-tabs" role="tablist">
+        <button class="seg-tab active" id="tabQuizMode" type="button">바로 시험 보기</button>
+        <button class="seg-tab" id="tabTableMode" type="button">구구단 외우기</button>
+      </div>
+
+      <div class="panel" id="menuQuizPane">
+        <div style="text-align:center; display:flex; flex-direction:column; gap:14px;">
+          <p style="margin:0; font-size:15px; color:var(--text-muted); line-height:1.5;">
+            <strong id="menuDanLabel">2단</strong> 문제 9개를 풀고 <strong>8개 이상</strong> 맞히면<br>
+            완료 도장이 쾅! 찍혀요.
+          </p>
+          <div class="seg-tabs">
+            <button class="seg-tab active" id="orderShuffleBtn" type="button">순서 섞어서</button>
+            <button class="seg-tab" id="orderSeqBtn" type="button">1~9 순서대로</button>
+          </div>
+          <button class="btn-primary" id="startDanQuizBtn" type="button" style="width:100%;">도장 받으러 출발!</button>
+        </div>
+      </div>
+
+      <div class="panel" id="menuTablePane" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+          <span style="font-size:14px; font-weight:700; color:var(--text-muted);">눌러서 답을 가려 볼 수 있어요</span>
+          <button class="hint-toggle" id="toggleHideAnswersBtn" type="button">답 가리기</button>
+        </div>
+        <div class="times-list" id="timesList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz Overlay -->
+  <section class="view-overlay" id="quizView" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <button class="back-btn" id="quizBackBtn" type="button">← 그만</button>
+        <h2 class="overlay-title" id="quizTitle">2단 도전</h2>
+        <span class="quiz-progress-text" id="quizCountText">1 / 9</span>
+      </div>
+
+      <div class="q-dots" id="quizDots"></div>
+
+      <div class="panel eq-panel">
+        <div class="eq-text" id="eqText">2 × 3 = <span class="eq-q" id="eqBlank">?</span></div>
+        <button class="hint-toggle" id="hintBtn" type="button">그림 힌트 보기</button>
+        <div class="hint-box" id="hintBox">
+          <div class="hint-sum" id="hintSum"></div>
+          <div class="dot-groups" id="hintDots"></div>
+        </div>
+      </div>
+
+      <div class="feedback-line" id="feedbackLine"></div>
+
+      <div class="choices-grid" id="choicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Result Overlay -->
+  <section class="view-overlay" id="resultView" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <button class="back-btn" id="resultHomeBtn" type="button">← 목록</button>
+        <h2 class="overlay-title" id="resultTitle">결과</h2>
+        <span class="quiz-progress-text"></span>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="big-stamp" id="resultStamp">
+          <span class="bs-top" id="resStampTop">2단</span>
+          <span class="bs-main" id="resStampMain">완료!</span>
+          <span class="bs-bot" id="resStampBot">참 잘했어요</span>
+        </div>
+        <div class="result-score" id="resultScoreText">9 / 9 정답</div>
+        <p class="result-msg" id="resultMsg"></p>
+
+        <div class="wrong-summary" id="wrongSummary" style="display:none;">
+          <h3>다시 볼 문제</h3>
+          <div class="wrong-chip-wrap" id="wrongChips"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; width:100%;">
+          <button class="btn-secondary" id="resultToListBtn" type="button" style="flex:1;">도장판 보기</button>
+          <button class="btn-primary" id="resultRetryBtn" type="button" style="flex:1.4;">다시 도전</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reset Confirm Modal -->
+  <div class="modal-backdrop" id="resetModal" aria-hidden="true">
+    <div class="modal-box">
+      <h3>도장을 모두 지울까요?</h3>
+      <p>찍어 둔 2단~9단 완료 도장과 최고 점수가 처음 상태로 돌아가요.</p>
+      <div class="modal-btns">
+        <button class="btn-cancel" id="resetCancelBtn" type="button">취소</button>
+        <button class="btn-danger" id="resetConfirmBtn" type="button">지우기</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const DANS = [2, 3, 4, 5, 6, 7, 8, 9];
+  const PASS_MIN = 8; // out of 9
+  const KEY_PREFIX = "gugudan_danny_dan_";
+  const KEY_MIXED_BEST = "gugudan_danny_mixed_best";
+
+  // Elements
+  const progressStrip = document.getElementById("progressStrip");
+  const totalBadge = document.getElementById("totalBadge");
+  const allClearBanner = document.getElementById("allClearBanner");
+  const danGrid = document.getElementById("danGrid");
+  const mixedQuizBtn = document.getElementById("mixedQuizBtn");
+  const resetOpenBtn = document.getElementById("resetOpenBtn");
+
+  const danMenuView = document.getElementById("danMenuView");
+  const menuBackBtn = document.getElementById("menuBackBtn");
+  const menuTitle = document.getElementById("menuTitle");
+  const menuBestText = document.getElementById("menuBestText");
+  const menuDanLabel = document.getElementById("menuDanLabel");
+  const tabQuizMode = document.getElementById("tabQuizMode");
+  const tabTableMode = document.getElementById("tabTableMode");
+  const menuQuizPane = document.getElementById("menuQuizPane");
+  const menuTablePane = document.getElementById("menuTablePane");
+  const orderShuffleBtn = document.getElementById("orderShuffleBtn");
+  const orderSeqBtn = document.getElementById("orderSeqBtn");
+  const startDanQuizBtn = document.getElementById("startDanQuizBtn");
+  const toggleHideAnswersBtn = document.getElementById("toggleHideAnswersBtn");
+  const timesList = document.getElementById("timesList");
+
+  const quizView = document.getElementById("quizView");
+  const quizBackBtn = document.getElementById("quizBackBtn");
+  const quizTitle = document.getElementById("quizTitle");
+  const quizCountText = document.getElementById("quizCountText");
+  const quizDots = document.getElementById("quizDots");
+  const eqText = document.getElementById("eqText");
+  const hintBtn = document.getElementById("hintBtn");
+  const hintBox = document.getElementById("hintBox");
+  const hintSum = document.getElementById("hintSum");
+  const hintDots = document.getElementById("hintDots");
+  const feedbackLine = document.getElementById("feedbackLine");
+  const choicesGrid = document.getElementById("choicesGrid");
+
+  const resultView = document.getElementById("resultView");
+  const resultHomeBtn = document.getElementById("resultHomeBtn");
+  const resultTitle = document.getElementById("resultTitle");
+  const resultStamp = document.getElementById("resultStamp");
+  const resStampTop = document.getElementById("resStampTop");
+  const resStampMain = document.getElementById("resStampMain");
+  const resStampBot = document.getElementById("resStampBot");
+  const resultScoreText = document.getElementById("resultScoreText");
+  const resultMsg = document.getElementById("resultMsg");
+  const wrongSummary = document.getElementById("wrongSummary");
+  const wrongChips = document.getElementById("wrongChips");
+  const resultToListBtn = document.getElementById("resultToListBtn");
+  const resultRetryBtn = document.getElementById("resultRetryBtn");
+
+  const resetModal = document.getElementById("resetModal");
+  const resetCancelBtn = document.getElementById("resetCancelBtn");
+  const resetConfirmBtn = document.getElementById("resetConfirmBtn");
+
+  // State
+  let selectedDan = 2;
+  let quizOrderShuffle = true;
+  let hideAnswersInTable = false;
+  let lastNewlyStampedDan = null;
+
+  let quizSession = {
+    mode: "dan", // "dan" | "mixed"
+    dan: 2,
+    questions: [],
+    index: 0,
+    results: [], // true | false
+    wrongs: [],
+    locked: false
+  };
+
+  let advanceTimer = null;
+
+  // Audio feedback (safe check for iPhone WebView where AudioContext may be absent)
+  function playTone(type) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const now = ctx.currentTime;
+
+      const beep = (freq, start, dur, vol = 0.08, wave = "sine") => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(vol, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur);
+      };
+
+      if (type === "ok") {
+        beep(523.25, 0, 0.12, 0.09, "triangle");
+        beep(659.25, 0.09, 0.16, 0.09, "triangle");
+      } else if (type === "bad") {
+        beep(220, 0, 0.18, 0.07, "sawtooth");
+        beep(185, 0.1, 0.2, 0.06, "sawtooth");
+      } else if (type === "stamp") {
+        beep(392, 0, 0.11, 0.1, "triangle");
+        beep(523.25, 0.09, 0.11, 0.1, "triangle");
+        beep(659.25, 0.18, 0.12, 0.1, "triangle");
+        beep(783.99, 0.27, 0.28, 0.12, "triangle");
+      }
+      setTimeout(() => { try { ctx.close(); } catch (_) {} }, 700);
+    } catch (_) {}
+  }
+
+  // Storage helpers (read safely, write only on user actions / results)
+  function getDanRecord(dan) {
+    try {
+      const raw = localStorage.getItem(KEY_PREFIX + dan);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveDanRecord(dan, rec) {
+    try {
+      localStorage.setItem(KEY_PREFIX + dan, JSON.stringify(rec));
+    } catch (_) {}
+  }
+
+  function getMixedBest() {
+    try {
+      const raw = localStorage.getItem(KEY_MIXED_BEST);
+      const n = Number(raw);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function saveMixedBest(score) {
+    try {
+      const prev = getMixedBest();
+      if (score > prev) {
+        localStorage.setItem(KEY_MIXED_BEST, String(score));
+      }
+    } catch (_) {}
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${m}/${day}`;
+  }
+
+  // Render Home Screen
+  function renderHome() {
+    progressStrip.innerHTML = "";
+    danGrid.innerHTML = "";
+
+    let passedCount = 0;
+
+    DANS.forEach((dan) => {
+      const rec = getDanRecord(dan);
+      const passed = !!(rec && rec.passed);
+      const perfect = !!(rec && rec.perfect);
+      if (passed) passedCount++;
+
+      // Top mini slot
+      const slot = document.createElement("div");
+      slot.className = "slot" + (perfect ? " done perfect" : passed ? " done" : "");
+      slot.textContent = passed ? (perfect ? "★" : "완") : String(dan);
+      progressStrip.appendChild(slot);
+
+      // Main tile
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "dan-card" + (perfect ? " passed perfect" : passed ? " passed" : "");
+
+      const num = document.createElement("div");
+      num.className = "dan-num";
+      num.textContent = `${dan}단`;
+
+      const sub = document.createElement("div");
+      sub.className = "dan-sub";
+      sub.textContent = `${dan}×1 ~ ${dan}×9`;
+
+      const dots = document.createElement("div");
+      dots.className = "dan-dot-row";
+      const best = rec && typeof rec.best === "number" ? rec.best : 0;
+      for (let k = 1; k <= 9; k++) {
+        const dot = document.createElement("span");
+        dot.className = "mini-dot" + (k <= best ? " filled" : "");
+        dots.appendChild(dot);
+      }
+
+      const score = document.createElement("div");
+      score.className = "dan-score";
+      if (perfect) {
+        score.textContent = `퍼펙트 ${best}/9`;
+      } else if (passed) {
+        score.textContent = `통과 ${best}/9`;
+      } else if (best > 0) {
+        score.textContent = `최고 ${best}/9`;
+      } else {
+        score.textContent = "도전하기";
+      }
+
+      card.appendChild(num);
+      card.appendChild(sub);
+      card.appendChild(dots);
+      card.appendChild(score);
+
+      if (passed) {
+        const stamp = document.createElement("div");
+        stamp.className = "stamp-mark" + (perfect ? " perfect" : "") + (lastNewlyStampedDan === dan ? " slam" : "");
+        stamp.innerHTML = `<span class="st-top">${dan}단</span><span class="st-main">${perfect ? "완벽" : "완료"}</span>`;
+        card.appendChild(stamp);
+      }
+
+      card.addEventListener("click", () => openDanMenu(dan));
+      danGrid.appendChild(card);
+    });
+
+    lastNewlyStampedDan = null;
+    totalBadge.textContent = `${passedCount} / 8단`;
+    allClearBanner.classList.toggle("show", passedCount === 8);
+
+    const mixedBest = getMixedBest();
+    mixedQuizBtn.textContent = mixedBest > 0
+      ? `섞어서 10문제 도전 (최고 ${mixedBest}/10)`
+      : "섞어서 10문제 도전";
+  }
+
+  // Overlays
+  function showOnly(target) {
+    [danMenuView, quizView, resultView].forEach((el) => {
+      const open = el === target;
+      el.classList.toggle("open", open);
+      el.setAttribute("aria-hidden", open ? "false" : "true");
+    });
+  }
+
+  function closeOverlays() {
+    if (advanceTimer) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+    showOnly(null);
+    renderHome();
+  }
+
+  // Dan menu / study view
+  function openDanMenu(dan) {
+    selectedDan = dan;
+    const rec = getDanRecord(dan);
+    menuTitle.textContent = `${dan}단`;
+    menuDanLabel.textContent = `${dan}단`;
+    menuBestText.textContent = rec && typeof rec.best === "number" ? `최고 ${rec.best}/9` : "";
+    setMenuTab("quiz");
+    renderTimesTable(dan);
+    showOnly(danMenuView);
+  }
+
+  function setMenuTab(tab) {
+    const isQuiz = tab === "quiz";
+    tabQuizMode.classList.toggle("active", isQuiz);
+    tabTableMode.classList.toggle("active", !isQuiz);
+    menuQuizPane.style.display = isQuiz ? "block" : "none";
+    menuTablePane.style.display = isQuiz ? "none" : "block";
+  }
+
+  function renderTimesTable(dan) {
+    timesList.innerHTML = "";
+    toggleHideAnswersBtn.textContent = hideAnswersInTable ? "답 모두 보기" : "답 가리기";
+    for (let i = 1; i <= 9; i++) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "times-row";
+      const left = document.createElement("span");
+      left.textContent = `${dan} × ${i} =`;
+      const right = document.createElement("span");
+      const val = dan * i;
+      if (hideAnswersInTable) {
+        right.className = "hidden-ans";
+        right.textContent = "?";
+        row.addEventListener("click", () => {
+          const isHidden = right.classList.contains("hidden-ans");
+          right.className = isHidden ? "ans" : "hidden-ans";
+          right.textContent = isHidden ? String(val) : "?";
+        });
+      } else {
+        right.className = "ans";
+        right.textContent = String(val);
+      }
+      row.appendChild(left);
+      row.appendChild(right);
+      timesList.appendChild(row);
+    }
+  }
+
+  // Generate distractors plausible for multiplication
+  function buildChoices(a, b) {
+    const ans = a * b;
+    const set = new Set([ans]);
+    const candidates = [
+      a * (b - 1), a * (b + 1),
+      a * (b - 2), a * (b + 2),
+      (a - 1) * b, (a + 1) * b,
+      ans + 1, ans - 1, ans + 2, ans - 2, ans + 10, ans - 10
+    ].filter((n) => n > 0 && n !== ans && n <= 90);
+
+    const shuffled = shuffle([...new Set(candidates)]);
+    for (const c of shuffled) {
+      if (set.size >= 4) break;
+      set.add(c);
+    }
+    let fallback = ans + 3;
+    while (set.size < 4) {
+      set.add(fallback++);
+    }
+    return shuffle([...set]);
+  }
+
+  function startDanQuiz(dan) {
+    const nums = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const order = quizOrderShuffle ? shuffle(nums) : nums;
+    quizSession = {
+      mode: "dan",
+      dan,
+      questions: order.map((b) => ({ a: dan, b, ans: dan * b })),
+      index: 0,
+      results: [],
+      wrongs: [],
+      locked: false
+    };
+    quizTitle.textContent = `${dan}단 도전`;
+    showOnly(quizView);
+    renderQuestion();
+  }
+
+  function startMixedQuiz() {
+    const pool = [];
+    DANS.forEach((a) => {
+      for (let b = 2; b <= 9; b++) {
+        pool.push({ a, b, ans: a * b });
+      }
+    });
+    const picked = shuffle(pool).slice(0, 10);
+    quizSession = {
+      mode: "mixed",
+      dan: null,
+      questions: picked,
+      index: 0,
+      results: [],
+      wrongs: [],
+      locked: false
+    };
+    quizTitle.textContent = "섞어서 도전";
+    showOnly(quizView);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    if (advanceTimer) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+    const { questions, index, results } = quizSession;
+    const total = questions.length;
+    const q = questions[index];
+    quizSession.locked = false;
+
+    quizCountText.textContent = `${index + 1} / ${total}`;
+    eqText.innerHTML = `${q.a} × ${q.b} = <span class="eq-q" id="eqBlank">?</span>`;
+    feedbackLine.textContent = "";
+    feedbackLine.className = "feedback-line";
+
+    // Hint reset
+    hintBox.classList.remove("open");
+    hintBtn.textContent = "그림 힌트 보기";
+    const parts = Array.from({ length: q.b }, () => q.a).join(" + ");
+    hintSum.textContent = `${q.a}을(를) ${q.b}번 더해요: ${parts}`;
+    hintDots.innerHTML = "";
+    for (let g = 0; g < q.b; g++) {
+      const grp = document.createElement("div");
+      grp.className = "dot-group";
+      for (let d = 0; d < q.a; d++) {
+        grp.appendChild(document.createElement("span"));
+      }
+      hintDots.appendChild(grp);
+    }
+
+    // Progress dots
+    quizDots.innerHTML = "";
+    for (let i = 0; i < total; i++) {
+      const dot = document.createElement("span");
+      let cls = "q-dot";
+      if (i < results.length) cls += results[i] ? " right" : " wrong";
+      else if (i === index) cls += " current";
+      dot.className = cls;
+      quizDots.appendChild(dot);
+    }
+
+    // Answer buttons
+    const choices = buildChoices(q.a, q.b);
+    choicesGrid.innerHTML = "";
+    choices.forEach((val) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = String(val);
+      btn.addEventListener("click", () => handleAnswer(val, btn));
+      choicesGrid.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(val, btn) {
+    if (quizSession.locked) return;
+    quizSession.locked = true;
+
+    const q = quizSession.questions[quizSession.index];
+    const ok = val === q.ans;
+    const blank = document.getElementById("eqBlank");
+    const allBtns = Array.from(choicesGrid.querySelectorAll("button"));
+    allBtns.forEach((b) => { b.disabled = true; });
+
+    if (ok) {
+      btn.classList.add("right");
+      if (blank) {
+        blank.textContent = String(q.ans);
+        blank.classList.add("revealed-ok");
+      }
+      feedbackLine.textContent = "딩동댕! 잘했어요!";
+      feedbackLine.className = "feedback-line ok";
+      quizSession.results.push(true);
+      playTone("ok");
+    } else {
+      btn.classList.add("wrong");
+      const rightBtn = allBtns.find((b) => Number(b.textContent) === q.ans);
+      if (rightBtn) rightBtn.classList.add("right");
+      if (blank) {
+        blank.textContent = String(q.ans);
+        blank.classList.add("revealed-bad");
+      }
+      feedbackLine.textContent = `아깝다! 정답은 ${q.ans}예요`;
+      feedbackLine.className = "feedback-line bad";
+      quizSession.results.push(false);
+      quizSession.wrongs.push(q);
+      playTone("bad");
+    }
+
+    // Update current dot immediately
+    const dots = quizDots.querySelectorAll(".q-dot");
+    if (dots[quizSession.index]) {
+      dots[quizSession.index].className = "q-dot " + (ok ? "right" : "wrong");
+    }
+
+    advanceTimer = setTimeout(() => {
+      quizSession.index++;
+      if (quizSession.index >= quizSession.questions.length) {
+        finishQuiz();
+      } else {
+        renderQuestion();
+      }
+    }, ok ? 680 : 1200);
+  }
+
+  function finishQuiz() {
+    const total = quizSession.questions.length;
+    const score = quizSession.results.filter(Boolean).length;
+    const wrongs = quizSession.wrongs;
+
+    if (quizSession.mode === "dan") {
+      const dan = quizSession.dan;
+      const prev = getDanRecord(dan) || { passed: false, perfect: false, best: 0, tries: 0 };
+      const passedNow = score >= PASS_MIN;
+      const perfectNow = score === total;
+      const updated = {
+        passed: prev.passed || passedNow,
+        perfect: prev.perfect || perfectNow,
+        best: Math.max(prev.best || 0, score),
+        tries: (prev.tries || 0) + 1,
+        stampedAt: (passedNow && !prev.passed) ? todayStr() : (prev.stampedAt || (passedNow ? todayStr() : ""))
+      };
+      saveDanRecord(dan, updated);
+      if (passedNow) lastNewlyStampedDan = dan;
+
+      resultTitle.textContent = `${dan}단 결과`;
+      resultScoreText.textContent = `${score} / ${total} 정답`;
+      resStampTop.textContent = `${dan}단`;
+
+      if (perfectNow) {
+        resultStamp.className = "big-stamp perfect";
+        resStampMain.textContent = "완벽!";
+        resStampBot.textContent = "황금 도장 쾅!";
+        resultMsg.textContent = `${dan}단 9문제를 하나도 안 틀렸어요! 최고예요!`;
+        playTone("stamp");
+      } else if (passedNow) {
+        resultStamp.className = "big-stamp";
+        resStampMain.textContent = "완료!";
+        resStampBot.textContent = "참 잘했어요";
+        resultMsg.textContent = `${dan}단 완료 도장이 쾅! 찍혔어요!`;
+        playTone("stamp");
+      } else {
+        resultStamp.className = "big-stamp retry";
+        resStampMain.textContent = "아깝다!";
+        resStampBot.textContent = "8개부터 도장";
+        resultMsg.textContent = `조금만 더 하면 ${dan}단 도장을 받을 수 있어요. 틀린 문제를 보고 다시 도전해 봐요!`;
+      }
+    } else {
+      saveMixedBest(score);
+      resultTitle.textContent = "섞어서 도전 결과";
+      resultScoreText.textContent = `${score} / ${total} 정답`;
+      resStampTop.textContent = "전체";
+      if (score === total) {
+        resultStamp.className = "big-stamp perfect";
+        resStampMain.textContent = "천재!";
+        resStampBot.textContent = "10문제 올클리어";
+        resultMsg.textContent = "2단~9단 섞인 문제를 전부 다 맞혔어요!";
+        playTone("stamp");
+      } else if (score >= 8) {
+        resultStamp.className = "big-stamp";
+        resStampMain.textContent = "통과!";
+        resStampBot.textContent = "아주 잘했어요";
+        resultMsg.textContent = "섞어 풀기도 이제 거뜬하네요!";
+        playTone("stamp");
+      } else {
+        resultStamp.className = "big-stamp retry";
+        resStampMain.textContent = "화이팅!";
+        resStampBot.textContent = "조금만 더!";
+        resultMsg.textContent = "헷갈리는 단을 골라서 도장 먼저 모아 볼까요?";
+      }
+    }
+
+    if (wrongs.length > 0) {
+      wrongSummary.style.display = "block";
+      wrongChips.innerHTML = "";
+      wrongs.forEach((w) => {
+        const chip = document.createElement("span");
+        chip.className = "wrong-chip";
+        chip.textContent = `${w.a} × ${w.b} = ${w.ans}`;
+        wrongChips.appendChild(chip);
+      });
+    } else {
+      wrongSummary.style.display = "none";
+    }
+
+    showOnly(resultView);
+  }
+
+  // Events
+  menuBackBtn.addEventListener("click", closeOverlays);
+  quizBackBtn.addEventListener("click", closeOverlays);
+  resultHomeBtn.addEventListener("click", closeOverlays);
+  resultToListBtn.addEventListener("click", closeOverlays);
+
+  tabQuizMode.addEventListener("click", () => setMenuTab("quiz"));
+  tabTableMode.addEventListener("click", () => setMenuTab("table"));
+
+  orderShuffleBtn.addEventListener("click", () => {
+    quizOrderShuffle = true;
+    orderShuffleBtn.classList.add("active");
+    orderSeqBtn.classList.remove("active");
+  });
+
+  orderSeqBtn.addEventListener("click", () => {
+    quizOrderShuffle = false;
+    orderSeqBtn.classList.add("active");
+    orderShuffleBtn.classList.remove("active");
+  });
+
+  toggleHideAnswersBtn.addEventListener("click", () => {
+    hideAnswersInTable = !hideAnswersInTable;
+    renderTimesTable(selectedDan);
+  });
+
+  startDanQuizBtn.addEventListener("click", () => startDanQuiz(selectedDan));
+  mixedQuizBtn.addEventListener("click", startMixedQuiz);
+
+  resultRetryBtn.addEventListener("click", () => {
+    if (quizSession.mode === "dan") startDanQuiz(quizSession.dan);
+    else startMixedQuiz();
+  });
+
+  hintBtn.addEventListener("click", () => {
+    const open = hintBox.classList.toggle("open");
+    hintBtn.textContent = open ? "그림 힌트 접기" : "그림 힌트 보기";
+  });
+
+  resetOpenBtn.addEventListener("click", () => {
+    resetModal.classList.add("open");
+    resetModal.setAttribute("aria-hidden", "false");
+  });
+
+  resetCancelBtn.addEventListener("click", () => {
+    resetModal.classList.remove("open");
+    resetModal.setAttribute("aria-hidden", "true");
+  });
+
+  resetConfirmBtn.addEventListener("click", () => {
+    try {
+      DANS.forEach((dan) => localStorage.removeItem(KEY_PREFIX + dan));
+      localStorage.removeItem(KEY_MIXED_BEST);
+    } catch (_) {}
+    resetModal.classList.remove("open");
+    resetModal.setAttribute("aria-hidden", "true");
+    renderHome();
+  });
+
+  // Initial render
+  renderHome();
+})();
+</script>
+</body>
+</html>

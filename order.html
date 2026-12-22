@@ -70,6 +70,11 @@
   .lv small{display:block;font-size:10.5px;font-weight:700;color:#8898aa;margin-top:2px;}
   .lv.active{background:#e8f1ff;border-color:#4f8cf7;color:#1f5ecc;}
   .lv.active small{color:#3f76cf;}
+  .lv.cleared{background:#e7f8ef;border-color:#23a96f;color:#0e6f46;}
+  .lv.cleared small{color:#198657;}
+  .lv.cleared.active{background:#d7f4e5;border-color:#0f9d68;color:#0a5c39;}
+  .lv .doneBadge{display:inline-block;margin-left:5px;background:#0f9d68;color:#fff;border-radius:9px;padding:0 6px;font-size:10.5px;font-weight:900;}
+  .lv .progBadge{display:inline-block;margin-left:5px;background:rgba(31,94,204,.12);color:#1f5ecc;border-radius:9px;padding:0 6px;font-size:10.5px;font-weight:800;}
   .lv.review{background:#fff4f7;color:#c2467c;}
   .lv.review.active{background:#ffe6f1;border-color:#e0559b;color:#ad2f6b;}
   .lv .cnt{display:inline-block;margin-left:5px;background:#e0559b;color:#fff;border-radius:9px;padding:0 6px;font-size:11px;}
@@ -407,6 +412,78 @@
         { ko: '선생님이 나를 많이 도와주셨어.', en: ['My teacher', 'helped', 'me', 'a lot'], roles: ['who', 'act', 'what', 'mood'] },
         { ko: '나는 오늘 저녁에 가족과 산책을 할 거야.', en: ['I', 'will take', 'a walk', 'with my family', 'this evening'], roles: ['who', 'act', 'what', 'tail', 'tail'] }
       ]
+    },
+    {
+      id: 4, title: 'Level 4', sub: '질문·부정문 만들기',
+      items: [
+        { ko: '나는 브로콜리를 안 좋아해.', en: ['I', "don't like", 'broccoli'], roles: ['who', 'act', 'what'],
+          tip: '“안 해”는 했다(동사) 앞에 don’t를 붙여요.' },
+        { ko: '너는 강아지를 좋아하니?', en: ['Do', 'you', 'like', 'dogs?'], roles: ['act', 'who', 'act', 'what'],
+          tip: '질문할 때는 Do를 맨 앞에 먼저 꺼내요.' },
+        { ko: '그는 축구를 안 해.', en: ['He', "doesn't play", 'soccer'], roles: ['who', 'act', 'what'],
+          tip: 'he·she·it일 때는 don’t 대신 doesn’t를 써요.' },
+        { ko: '그녀는 수영할 수 있니?', en: ['Can', 'she', 'swim?'], roles: ['act', 'who', 'act'],
+          tip: '“~할 수 있니?”는 Can이 맨 앞으로 나와요.' },
+        { ko: '나는 어제 TV를 안 봤어.', en: ['I', "didn't watch", 'TV', 'yesterday'], roles: ['who', 'act', 'what', 'tail'],
+          tip: '어제 일(과거)을 부정할 때는 didn’t를 써요.' },
+        { ko: '너는 오늘 아침을 먹었니?', en: ['Did', 'you', 'eat', 'breakfast', 'this morning?'], roles: ['act', 'who', 'act', 'what', 'tail'] },
+        { ko: '우리는 학교에 늦지 않았어.', en: ['We', "weren't", 'late', 'for school'], roles: ['who', 'act', 'mood', 'tail'] },
+        { ko: '저것은 너의 가방이니?', en: ['Is', 'that', 'your bag?'], roles: ['act', 'who', 'what'] },
+        { ko: '나는 피아노를 못 쳐.', en: ['I', "can't play", 'the piano'], roles: ['who', 'act', 'what'] },
+        { ko: '너는 어디에 사니?', en: ['Where', 'do', 'you', 'live?'], roles: ['tail', 'act', 'who', 'act'],
+          tip: '어디·언제·무엇 같은 질문 단어는 맨 앞이에요!' },
+        { ko: '너는 몇 시에 일어나니?', en: ['What time', 'do', 'you', 'wake up?'], roles: ['tail', 'act', 'who', 'act'] },
+        { ko: '그녀는 방에 있지 않아.', en: ['She', 'is not', 'in her room'], roles: ['who', 'act', 'tail'] },
+        { ko: '그들은 영화를 안 좋아해.', en: ['They', "don't like", 'movies'], roles: ['who', 'act', 'what'] },
+        { ko: '너는 내일 바쁘니?', en: ['Are', 'you', 'busy', 'tomorrow?'], roles: ['act', 'who', 'mood', 'tail'] },
+        { ko: '이것은 맛있지 않아.', en: ['This', "isn't", 'delicious'], roles: ['who', 'act', 'mood'] }
+      ]
+    },
+    {
+      id: 5, title: 'Level 5', sub: '하고 싶은 일·꾸밈말',
+      items: [
+        { ko: '나는 아이스크림을 먹고 싶어.', en: ['I', 'want to eat', 'ice cream'], roles: ['who', 'act', 'what'],
+          tip: 'want to 뒤에 하고 싶은 행동을 붙여요.' },
+        { ko: '우리는 동물원에 가고 싶어.', en: ['We', 'want to go', 'to the zoo'], roles: ['who', 'act', 'tail'] },
+        { ko: '나는 매일 방을 청소해야 해.', en: ['I', 'have to clean', 'my room', 'every day'], roles: ['who', 'act', 'what', 'tail'],
+          tip: '“~해야 해”는 have to + 행동이에요.' },
+        { ko: '그는 그림 그리는 것을 좋아해.', en: ['He', 'likes', 'drawing pictures'], roles: ['who', 'act', 'what'] },
+        { ko: '내 강아지는 내 고양이보다 더 커.', en: ['My dog', 'is', 'bigger', 'than my cat'], roles: ['who', 'act', 'mood', 'tail'],
+          tip: '비교할 때는 bigger + than(~보다) 순서예요.' },
+        { ko: '나는 주말에 수영을 하러 갈 거야.', en: ['I', 'am going to', 'swim', 'on the weekend'], roles: ['who', 'act', 'act', 'tail'] },
+        { ko: '엄마는 항상 나에게 친절하셔.', en: ['Mom', 'is always', 'kind', 'to me'], roles: ['who', 'act', 'mood', 'tail'] },
+        { ko: '나는 영어책을 천천히 읽어.', en: ['I', 'read', 'English books', 'slowly'], roles: ['who', 'act', 'what', 'mood'] },
+        { ko: '저 산은 정말 높아.', en: ['That mountain', 'is', 'very high'], roles: ['who', 'act', 'mood'] },
+        { ko: '우리는 지금 숙제를 끝내야 해.', en: ['We', 'must finish', 'our homework', 'now'], roles: ['who', 'act', 'what', 'tail'] },
+        { ko: '단영이는 달리는 것을 좋아해.', en: ['Danny', 'likes', 'running', 'fast'], roles: ['who', 'act', 'what', 'mood'] },
+        { ko: '나는 따뜻한 우유 한 잔이 필요해.', en: ['I', 'need', 'a cup of', 'warm milk'], roles: ['who', 'act', 'mood', 'what'] },
+        { ko: '내 가방은 너의 가방보다 무거워.', en: ['My bag', 'is', 'heavier', 'than yours'], roles: ['who', 'act', 'mood', 'tail'] },
+        { ko: '그녀는 주말마다 할머니를 도와드려.', en: ['She', 'helps', 'her grandma', 'every weekend'], roles: ['who', 'act', 'what', 'tail'] },
+        { ko: '나는 내일 새 신발을 신을 거야.', en: ['I', 'am going to wear', 'new shoes', 'tomorrow'], roles: ['who', 'act', 'what', 'tail'] }
+      ]
+    },
+    {
+      id: 6, title: 'Level 6', sub: '이어 주는 긴 문장',
+      items: [
+        { ko: '나는 배가 고파서 라면을 먹었어.', en: ['I', 'ate', 'ramen', 'because I was hungry'], roles: ['who', 'act', 'what', 'tail'],
+          tip: '이유를 말할 때는 because 뒤로 보내요.' },
+        { ko: '비가 오고 있었지만 우리는 밖에 나갔어.', en: ['It was raining,', 'but', 'we', 'went', 'outside'], roles: ['mood', 'mood', 'who', 'act', 'tail'] },
+        { ko: '나는 집에 오면 손을 씻어.', en: ['When I get home,', 'I', 'wash', 'my hands'], roles: ['tail', 'who', 'act', 'what'],
+          tip: '“~할 때”는 When으로 묶어 앞이나 뒤에 붙여요.' },
+        { ko: '나는 숙제를 하기 전에 간식을 먹어.', en: ['I', 'eat', 'a snack', 'before I do homework'], roles: ['who', 'act', 'what', 'tail'] },
+        { ko: '우리는 저녁을 먹은 뒤에 보드게임을 했어.', en: ['After dinner,', 'we', 'played', 'board games'], roles: ['tail', 'who', 'act', 'what'] },
+        { ko: '나는 피곤했기 때문에 일찍 잤어.', en: ['I', 'went to bed', 'early', 'because I was tired'], roles: ['who', 'act', 'mood', 'tail'] },
+        { ko: '아빠가 요리하시고 나는 식탁을 차렸어.', en: ['Dad', 'cooked dinner,', 'and I', 'set the table'], roles: ['who', 'act', 'who', 'act'] },
+        { ko: '그 책은 길었지만 정말 재미있었어.', en: ['The book', 'was long,', 'but', 'it was', 'really fun'], roles: ['who', 'mood', 'mood', 'act', 'mood'] },
+        { ko: '오늘 날씨가 추워서 코트를 입었어.', en: ['It was cold today,', 'so', 'I', 'wore', 'a coat'], roles: ['mood', 'mood', 'who', 'act', 'what'],
+          tip: '그래서(~해서)는 so로 이어 줘요.' },
+        { ko: '나는 영어 시험을 잘 봐서 기뻤어.', en: ['I', 'was happy', 'because I did well', 'on the English test'], roles: ['who', 'act', 'tail', 'tail'] },
+        { ko: '학교가 끝난 뒤에 친구와 편의점에 갔어.', en: ['After school,', 'I', 'went to', 'the store', 'with my friend'], roles: ['tail', 'who', 'act', 'tail', 'tail'] },
+        { ko: '나는 일기를 쓰고 나서 이를 닦았어.', en: ['I', 'wrote', 'in my diary', 'and then', 'brushed my teeth'], roles: ['who', 'act', 'tail', 'mood', 'act'] },
+        { ko: '주말에 여행을 갈 거라서 정말 신나.', en: ['I', 'am so excited', 'because we will travel', 'this weekend'], roles: ['who', 'act', 'tail', 'tail'] },
+        { ko: '친구들이 도와줘서 문제를 빨리 풀었어.', en: ['My friends', 'helped me,', 'so I', 'solved the problem', 'fast'], roles: ['who', 'act', 'who', 'act', 'mood'] },
+        { ko: '나는 매일 조금씩 연습해서 영어가 더 재미있어졌어.', en: ['I', 'practice', 'every day,', 'so English is', 'more fun now'], roles: ['who', 'act', 'tail', 'who', 'mood'] }
+      ]
     }
   ];
 
@@ -416,7 +493,7 @@
      저장
      ========================================================= */
   var KEY = 'danhee_order_game_v1';
-  var saved = { stars: 0, solved: 0, wrong: [], bestCombo: 0, hint: true };
+  var saved = { stars: 0, solved: 0, wrong: [], bestCombo: 0, hint: true, done: {} };
 
   function loadSaved() {
     try {
@@ -426,18 +503,30 @@
       if (!o || typeof o !== 'object') return;
       if (typeof o.stars === 'number' && isFinite(o.stars)) saved.stars = Math.max(0, Math.floor(o.stars));
       if (typeof o.solved === 'number' && isFinite(o.solved)) saved.solved = Math.max(0, Math.floor(o.solved));
-      if (Array.isArray(o.wrong)) saved.wrong = o.wrong.filter(function (x) { return typeof x === 'string' && /^[123]-\d+$/.test(x); });
+      if (Array.isArray(o.wrong)) saved.wrong = o.wrong.filter(function (x) { return typeof x === 'string' && /^[1-6]-\d+$/.test(x); });
       if (typeof o.bestCombo === 'number' && isFinite(o.bestCombo)) saved.bestCombo = Math.max(0, Math.floor(o.bestCombo));
       if (o.hint === false) saved.hint = false;
+      if (o.done && typeof o.done === 'object') {
+        Object.keys(o.done).forEach(function (k) {
+          if (/^[1-6]-\d+$/.test(k) && o.done[k]) saved.done[k] = 1;
+        });
+      }
     } catch (e) { /* 저장값이 깨져도 게임은 계속 */ }
   }
   function persist() {
     try {
       localStorage.setItem(KEY, JSON.stringify({
         stars: saved.stars, solved: saved.solved, wrong: saved.wrong,
-        bestCombo: saved.bestCombo, hint: saved.hint
+        bestCombo: saved.bestCombo, hint: saved.hint, done: saved.done
       }));
     } catch (e) { /* 저장이 막힌 브라우저에서도 게임은 계속 */ }
+  }
+  function levelProgress(lv) {
+    var count = 0;
+    for (var i = 0; i < lv.items.length; i++) {
+      if (saved.done[lv.id + '-' + i]) count++;
+    }
+    return count;
   }
 
   /* =========================================================
@@ -520,9 +609,15 @@
     var box = $('levels');
     box.innerHTML = '';
     LEVELS.forEach(function (lv) {
+      var doneCnt = levelProgress(lv);
+      var totalCnt = lv.items.length;
+      var cleared = doneCnt >= totalCnt && totalCnt > 0;
       var b = document.createElement('button');
-      b.className = 'lv' + (mode === lv.id ? ' active' : '');
-      b.innerHTML = lv.title + '<small>' + lv.sub + '</small>';
+      b.className = 'lv' + (cleared ? ' cleared' : '') + (mode === lv.id ? ' active' : '');
+      var badge = cleared
+        ? '<span class="doneBadge">완료!</span>'
+        : (doneCnt > 0 ? '<span class="progBadge">' + doneCnt + '/' + totalCnt + '</span>' : '');
+      b.innerHTML = lv.title + badge + '<small>' + lv.sub + '</small>';
       b.addEventListener('click', function () { setMode(lv.id); });
       box.appendChild(b);
     });
@@ -782,6 +877,7 @@
     if (!revealed) {
       saved.stars += 10;
       saved.solved += 1;
+      saved.done[q.level + '-' + q.index] = 1;
     }
     removeWrong(q.level + '-' + q.index);
     persist();
@@ -882,7 +978,7 @@
     if (mode === 'review') {
       btns.push({ label: 'Level 1 로', cls: 'primary', fn: function () { setMode(1); } });
       btns.push({ label: '복습 다시 풀기', cls: 'ghost', fn: function () { setMode('review'); } });
-    } else if (mode < 3) {
+    } else if (mode < LEVELS.length) {
       btns.push({ label: 'Level ' + (mode + 1) + ' 도전', cls: 'next', fn: function () { setMode(mode + 1); } });
       btns.push({ label: '이 레벨 다시 풀기', cls: 'ghost', fn: function () { setMode(mode); } });
     } else {
