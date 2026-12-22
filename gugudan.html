@@ -695,6 +695,127 @@
     box-shadow: 0 2px 0 rgba(35, 92, 148, 0.14);
   }
 
+  .seg-tabs.three {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  /* Match game grid */
+  .match-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 17px;
+    color: var(--text-muted);
+    padding: 0 4px;
+  }
+
+  .match-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .match-card {
+    min-height: 76px;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    box-shadow: var(--shadow-tile);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: clamp(20px, 5.2vw, 25px);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 6px;
+    text-align: center;
+    transition: transform 0.12s ease, border-color 0.15s, background-color 0.15s, opacity 0.2s;
+  }
+
+  .match-card:active:not(:disabled) {
+    transform: translateY(3px);
+  }
+
+  .match-card.selected {
+    border-color: var(--accent);
+    background: rgba(37, 99, 235, 0.14);
+    transform: scale(1.04);
+  }
+
+  .match-card.matched {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+
+  .match-card.mismatch {
+    border-color: var(--bad);
+    background: var(--bad-bg);
+    color: var(--bad);
+    animation: shake 0.3s ease;
+  }
+
+  /* Speed game HUD */
+  .speed-bar-wrap {
+    width: 100%;
+    height: 14px;
+    border-radius: 99px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    overflow: hidden;
+  }
+
+  .speed-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #22C55E, #FACC15, #F97316);
+    transition: width 0.2s linear;
+  }
+
+  .speed-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 18px;
+  }
+
+  .game-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn-game {
+    min-height: 48px;
+    border-radius: 16px;
+    background: var(--yellow);
+    color: var(--yellow-ink);
+    border: 2.5px solid rgba(113, 63, 18, 0.25);
+    box-shadow: 0 3px 0 rgba(161, 98, 7, 0.25);
+    font-family: "Jua", "Pretendard", sans-serif;
+    font-size: 16px;
+    padding: 8px 12px;
+    transition: transform 0.12s ease;
+  }
+
+  .btn-game:active {
+    transform: translateY(2px);
+  }
+
+  .btn-game.alt {
+    background: #FDE68A;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .btn-game.alt {
+      background: #FACC15;
+    }
+  }
+
   .times-list {
     display: flex;
     flex-direction: column;
@@ -930,6 +1051,11 @@
 
     <main class="dan-grid" id="danGrid" aria-label="2단부터 9단 선택"></main>
 
+    <div class="game-row">
+      <button class="btn-game" id="homeMatchBtn" type="button">🃏 짝 맞추기 게임</button>
+      <button class="btn-game alt" id="homeSpeedBtn" type="button">⚡ 30초 스피드 게임</button>
+    </div>
+
     <div class="bottom-actions">
       <button class="btn-primary" id="mixedQuizBtn" type="button">섞어서 10문제 도전</button>
       <button class="btn-secondary" id="resetOpenBtn" type="button">초기화</button>
@@ -946,9 +1072,20 @@
         <span class="quiz-progress-text" id="menuBestText"></span>
       </div>
 
-      <div class="seg-tabs" role="tablist">
-        <button class="seg-tab active" id="tabQuizMode" type="button">바로 시험 보기</button>
-        <button class="seg-tab" id="tabTableMode" type="button">구구단 외우기</button>
+      <div class="seg-tabs three" role="tablist">
+        <button class="seg-tab active" id="tabQuizMode" type="button">시험 보기</button>
+        <button class="seg-tab" id="tabTableMode" type="button">외우기</button>
+        <button class="seg-tab" id="tabGameMode" type="button">게임 연습</button>
+      </div>
+
+      <div class="panel" id="menuGamePane" style="display:none;">
+        <div style="text-align:center; display:flex; flex-direction:column; gap:12px;">
+          <p style="margin:0; font-size:15px; color:var(--text-muted); line-height:1.5;">
+            <strong id="menuGameDanLabel">2단</strong>을 신나게 놀면서 외워 봐요!
+          </p>
+          <button class="btn-game" id="danMatchBtn" type="button" style="width:100%; min-height:54px; font-size:18px;">🃏 짝 맞추기 (6쌍)</button>
+          <button class="btn-primary" id="danSpeedBtn" type="button" style="width:100%;">⚡ 30초 스피드 챌린지</button>
+        </div>
       </div>
 
       <div class="panel" id="menuQuizPane">
@@ -1032,6 +1169,45 @@
     </div>
   </section>
 
+  <!-- Match Game Overlay -->
+  <section class="view-overlay" id="matchView" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <button class="back-btn" id="matchBackBtn" type="button">← 그만</button>
+        <h2 class="overlay-title" id="matchTitle">짝 맞추기</h2>
+        <span class="quiz-progress-text" id="matchCountText">0 / 6</span>
+      </div>
+      <div class="match-hud">
+        <span id="matchTriesText">시도 0번</span>
+        <span id="matchBestText"></span>
+      </div>
+      <div class="match-grid" id="matchGrid"></div>
+      <div class="feedback-line" id="matchFeedback"></div>
+      <button class="btn-primary" id="matchReplayBtn" type="button" style="display:none; width:100%;">한 판 더!</button>
+    </div>
+  </section>
+
+  <!-- Speed Game Overlay -->
+  <section class="view-overlay" id="speedView" aria-hidden="true">
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <button class="back-btn" id="speedBackBtn" type="button">← 그만</button>
+        <h2 class="overlay-title" id="speedTitle">30초 스피드</h2>
+        <span class="quiz-progress-text" id="speedTimeText">30초</span>
+      </div>
+      <div class="speed-bar-wrap"><div class="speed-bar-fill" id="speedBarFill"></div></div>
+      <div class="speed-hud">
+        <span id="speedScoreText">정답 0개</span>
+        <span id="speedComboText">콤보 0</span>
+      </div>
+      <div class="panel eq-panel" id="speedEqPanel">
+        <div class="eq-text" id="speedEqText">2 × 3 = <span class="eq-q">?</span></div>
+      </div>
+      <div class="choices-grid" id="speedChoicesGrid"></div>
+      <div class="feedback-line" id="speedFeedback"></div>
+    </div>
+  </section>
+
   <!-- Reset Confirm Modal -->
   <div class="modal-backdrop" id="resetModal" aria-hidden="true">
     <div class="modal-box">
@@ -1050,6 +1226,7 @@
   const PASS_MIN = 8; // out of 9
   const KEY_PREFIX = "gugudan_danny_dan_";
   const KEY_MIXED_BEST = "gugudan_danny_mixed_best";
+  const KEY_SPEED_BEST = "gugudan_danny_speed_best";
 
   // Elements
   const progressStrip = document.getElementById("progressStrip");
@@ -1066,8 +1243,36 @@
   const menuDanLabel = document.getElementById("menuDanLabel");
   const tabQuizMode = document.getElementById("tabQuizMode");
   const tabTableMode = document.getElementById("tabTableMode");
+  const tabGameMode = document.getElementById("tabGameMode");
   const menuQuizPane = document.getElementById("menuQuizPane");
   const menuTablePane = document.getElementById("menuTablePane");
+  const menuGamePane = document.getElementById("menuGamePane");
+  const menuGameDanLabel = document.getElementById("menuGameDanLabel");
+  const danMatchBtn = document.getElementById("danMatchBtn");
+  const danSpeedBtn = document.getElementById("danSpeedBtn");
+  const homeMatchBtn = document.getElementById("homeMatchBtn");
+  const homeSpeedBtn = document.getElementById("homeSpeedBtn");
+
+  const matchView = document.getElementById("matchView");
+  const matchBackBtn = document.getElementById("matchBackBtn");
+  const matchTitle = document.getElementById("matchTitle");
+  const matchCountText = document.getElementById("matchCountText");
+  const matchTriesText = document.getElementById("matchTriesText");
+  const matchBestText = document.getElementById("matchBestText");
+  const matchGrid = document.getElementById("matchGrid");
+  const matchFeedback = document.getElementById("matchFeedback");
+  const matchReplayBtn = document.getElementById("matchReplayBtn");
+
+  const speedView = document.getElementById("speedView");
+  const speedBackBtn = document.getElementById("speedBackBtn");
+  const speedTitle = document.getElementById("speedTitle");
+  const speedTimeText = document.getElementById("speedTimeText");
+  const speedBarFill = document.getElementById("speedBarFill");
+  const speedScoreText = document.getElementById("speedScoreText");
+  const speedComboText = document.getElementById("speedComboText");
+  const speedEqText = document.getElementById("speedEqText");
+  const speedChoicesGrid = document.getElementById("speedChoicesGrid");
+  const speedFeedback = document.getElementById("speedFeedback");
   const orderShuffleBtn = document.getElementById("orderShuffleBtn");
   const orderSeqBtn = document.getElementById("orderSeqBtn");
   const startDanQuizBtn = document.getElementById("startDanQuizBtn");
@@ -1122,6 +1327,9 @@
   };
 
   let advanceTimer = null;
+  let speedTimer = null;
+  let speedState = { dan: null, score: 0, combo: 0, timeLeft: 30, running: false, q: null };
+  let matchState = { dan: null, pairs: 0, tries: 0, first: null, locked: false };
 
   // Audio feedback (safe check for iPhone WebView where AudioContext may be absent)
   function playTone(type) {
@@ -1193,6 +1401,24 @@
       const prev = getMixedBest();
       if (score > prev) {
         localStorage.setItem(KEY_MIXED_BEST, String(score));
+      }
+    } catch (_) {}
+  }
+
+  function getSpeedBest() {
+    try {
+      const raw = localStorage.getItem(KEY_SPEED_BEST);
+      const n = Number(raw);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    } catch (_) {
+      return 0;
+    }
+  }
+
+  function saveSpeedBest(score) {
+    try {
+      if (score > getSpeedBest()) {
+        localStorage.setItem(KEY_SPEED_BEST, String(score));
       }
     } catch (_) {}
   }
@@ -1290,11 +1516,16 @@
     mixedQuizBtn.textContent = mixedBest > 0
       ? `섞어서 10문제 도전 (최고 ${mixedBest}/10)`
       : "섞어서 10문제 도전";
+
+    const speedBest = getSpeedBest();
+    homeSpeedBtn.textContent = speedBest > 0
+      ? `⚡ 스피드 게임 (최고 ${speedBest}개)`
+      : "⚡ 30초 스피드 게임";
   }
 
   // Overlays
   function showOnly(target) {
-    [danMenuView, quizView, resultView].forEach((el) => {
+    [danMenuView, quizView, resultView, matchView, speedView].forEach((el) => {
       const open = el === target;
       el.classList.toggle("open", open);
       el.setAttribute("aria-hidden", open ? "false" : "true");
@@ -1306,6 +1537,11 @@
       clearTimeout(advanceTimer);
       advanceTimer = null;
     }
+    if (speedTimer) {
+      clearInterval(speedTimer);
+      speedTimer = null;
+    }
+    speedState.running = false;
     showOnly(null);
     renderHome();
   }
@@ -1316,6 +1552,7 @@
     const rec = getDanRecord(dan);
     menuTitle.textContent = `${dan}단`;
     menuDanLabel.textContent = `${dan}단`;
+    menuGameDanLabel.textContent = `${dan}단`;
     menuBestText.textContent = rec && typeof rec.best === "number" ? `최고 ${rec.best}/9` : "";
     setMenuTab("quiz");
     renderTimesTable(dan);
@@ -1323,11 +1560,12 @@
   }
 
   function setMenuTab(tab) {
-    const isQuiz = tab === "quiz";
-    tabQuizMode.classList.toggle("active", isQuiz);
-    tabTableMode.classList.toggle("active", !isQuiz);
-    menuQuizPane.style.display = isQuiz ? "block" : "none";
-    menuTablePane.style.display = isQuiz ? "none" : "block";
+    tabQuizMode.classList.toggle("active", tab === "quiz");
+    tabTableMode.classList.toggle("active", tab === "table");
+    tabGameMode.classList.toggle("active", tab === "game");
+    menuQuizPane.style.display = tab === "quiz" ? "block" : "none";
+    menuTablePane.style.display = tab === "table" ? "block" : "none";
+    menuGamePane.style.display = tab === "game" ? "block" : "none";
   }
 
   function renderTimesTable(dan) {
@@ -1609,14 +1847,231 @@
     showOnly(resultView);
   }
 
+  // =========================================================
+  // Game Mode 1: 짝 맞추기 게임 (6쌍)
+  // =========================================================
+  function startMatchGame(danOrNull) {
+    matchState = { dan: danOrNull, pairs: 0, tries: 0, first: null, locked: false };
+    matchTitle.textContent = danOrNull ? `${danOrNull}단 짝 맞추기` : "구구단 짝 맞추기";
+    matchCountText.textContent = "0 / 6";
+    matchTriesText.textContent = "시도 0번";
+    matchBestText.textContent = "식과 답을 짝지어 보세요";
+    matchFeedback.textContent = "";
+    matchFeedback.className = "feedback-line";
+    matchReplayBtn.style.display = "none";
+
+    const chosen = [];
+    const usedAns = new Set();
+    const candidates = [];
+    if (danOrNull) {
+      for (let b = 1; b <= 9; b++) candidates.push({ a: danOrNull, b, ans: danOrNull * b });
+    } else {
+      DANS.forEach((a) => {
+        for (let b = 2; b <= 9; b++) candidates.push({ a, b, ans: a * b });
+      });
+    }
+    shuffle(candidates).forEach((c) => {
+      if (chosen.length >= 6) return;
+      if (usedAns.has(c.ans)) return;
+      usedAns.add(c.ans);
+      chosen.push(c);
+    });
+
+    const cards = [];
+    chosen.forEach((c, idx) => {
+      cards.push({ id: `q_${idx}`, pair: idx, label: `${c.a} × ${c.b}` });
+      cards.push({ id: `a_${idx}`, pair: idx, label: `${c.ans}` });
+    });
+
+    matchGrid.innerHTML = "";
+    shuffle(cards).forEach((card) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "match-card";
+      btn.textContent = card.label;
+      btn.dataset.pair = String(card.pair);
+      btn.dataset.id = card.id;
+      btn.addEventListener("click", () => onMatchTap(btn));
+      matchGrid.appendChild(btn);
+    });
+
+    showOnly(matchView);
+  }
+
+  function onMatchTap(btn) {
+    if (matchState.locked) return;
+    if (btn.classList.contains("matched")) return;
+    if (matchState.first === btn) {
+      btn.classList.remove("selected");
+      matchState.first = null;
+      return;
+    }
+
+    btn.classList.add("selected");
+    if (!matchState.first) {
+      matchState.first = btn;
+      return;
+    }
+
+    const first = matchState.first;
+    matchState.first = null;
+    matchState.tries++;
+    matchTriesText.textContent = `시도 ${matchState.tries}번`;
+
+    if (first.dataset.pair === btn.dataset.pair && first.dataset.id !== btn.dataset.id) {
+      first.classList.remove("selected");
+      btn.classList.remove("selected");
+      first.classList.add("matched");
+      btn.classList.add("matched");
+      first.disabled = true;
+      btn.disabled = true;
+      matchState.pairs++;
+      matchCountText.textContent = `${matchState.pairs} / 6`;
+      matchFeedback.textContent = "딩동댕! 짝을 찾았어요!";
+      matchFeedback.className = "feedback-line ok";
+      playTone("ok");
+
+      if (matchState.pairs >= 6) {
+        matchFeedback.textContent = `와! ${matchState.tries}번 만에 다 맞췄어요!`;
+        playTone("stamp");
+        matchReplayBtn.style.display = "block";
+      }
+    } else {
+      matchState.locked = true;
+      first.classList.add("mismatch");
+      btn.classList.add("mismatch");
+      matchFeedback.textContent = "짝이 아니에요! 다시 골라 보세요";
+      matchFeedback.className = "feedback-line bad";
+      playTone("bad");
+      setTimeout(() => {
+        first.classList.remove("selected", "mismatch");
+        btn.classList.remove("selected", "mismatch");
+        matchState.locked = false;
+      }, 520);
+    }
+  }
+
+  // =========================================================
+  // Game Mode 2: 30초 스피드 게임
+  // =========================================================
+  function startSpeedGame(danOrNull) {
+    if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+    speedState = { dan: danOrNull, score: 0, combo: 0, timeLeft: 30, running: true, q: null };
+    speedTitle.textContent = danOrNull ? `${danOrNull}단 스피드` : "30초 스피드";
+    speedTimeText.textContent = "30초";
+    speedBarFill.style.width = "100%";
+    speedScoreText.textContent = "정답 0개";
+    speedComboText.textContent = "콤보 0";
+    speedFeedback.textContent = "";
+    speedFeedback.className = "feedback-line";
+    showOnly(speedView);
+    nextSpeedQuestion();
+
+    speedTimer = setInterval(() => {
+      if (!speedState.running) return;
+      speedState.timeLeft--;
+      const left = Math.max(0, speedState.timeLeft);
+      speedTimeText.textContent = `${left}초`;
+      speedBarFill.style.width = `${(left / 30) * 100}%`;
+      if (left <= 0) {
+        finishSpeedGame();
+      }
+    }, 1000);
+  }
+
+  function nextSpeedQuestion() {
+    if (!speedState.running) return;
+    const a = speedState.dan || DANS[Math.floor(Math.random() * DANS.length)];
+    const b = 1 + Math.floor(Math.random() * 9);
+    const q = { a, b, ans: a * b };
+    speedState.q = q;
+    speedEqText.innerHTML = `${q.a} × ${q.b} = <span class="eq-q">?</span>`;
+    const choices = buildChoices(q.a, q.b);
+    speedChoicesGrid.innerHTML = "";
+    choices.forEach((val) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "choice-btn";
+      btn.textContent = String(val);
+      btn.addEventListener("click", () => handleSpeedAnswer(val, btn));
+      speedChoicesGrid.appendChild(btn);
+    });
+  }
+
+  function handleSpeedAnswer(val, btn) {
+    if (!speedState.running || !speedState.q) return;
+    const ok = val === speedState.q.ans;
+    if (ok) {
+      speedState.score++;
+      speedState.combo++;
+      speedScoreText.textContent = `정답 ${speedState.score}개`;
+      speedComboText.textContent = speedState.combo >= 3 ? `🔥 콤보 ${speedState.combo}` : `콤보 ${speedState.combo}`;
+      speedFeedback.textContent = speedState.combo >= 3 ? `${speedState.combo}연속 정답!` : "좋아요!";
+      speedFeedback.className = "feedback-line ok";
+      btn.classList.add("right");
+      playTone("ok");
+      setTimeout(nextSpeedQuestion, 180);
+    } else {
+      speedState.combo = 0;
+      speedComboText.textContent = "콤보 0";
+      speedFeedback.textContent = `앗! ${speedState.q.a} × ${speedState.q.b} = ${speedState.q.ans}`;
+      speedFeedback.className = "feedback-line bad";
+      btn.classList.add("wrong");
+      playTone("bad");
+      setTimeout(nextSpeedQuestion, 380);
+    }
+  }
+
+  function finishSpeedGame() {
+    speedState.running = false;
+    if (speedTimer) { clearInterval(speedTimer); speedTimer = null; }
+    saveSpeedBest(speedState.score);
+    const best = getSpeedBest();
+
+    resultTitle.textContent = speedState.dan ? `${speedState.dan}단 스피드 결과` : "30초 스피드 결과";
+    resultScoreText.textContent = `30초 동안 ${speedState.score}개 정답!`;
+    resStampTop.textContent = "스피드";
+    if (speedState.score >= 12) {
+      resultStamp.className = "big-stamp perfect";
+      resStampMain.textContent = "번개!";
+      resStampBot.textContent = `최고 ${best}개`;
+      resultMsg.textContent = "우와, 엄청 빠르고 정확해요!";
+      playTone("stamp");
+    } else if (speedState.score >= 6) {
+      resultStamp.className = "big-stamp";
+      resStampMain.textContent = "멋져!";
+      resStampBot.textContent = `최고 ${best}개`;
+      resultMsg.textContent = "조금만 더 하면 번개 도장도 따겠어요!";
+      playTone("stamp");
+    } else {
+      resultStamp.className = "big-stamp retry";
+      resStampMain.textContent = "도전!";
+      resStampBot.textContent = `최고 ${best}개`;
+      resultMsg.textContent = "한 판 더 하면서 속도를 올려 봐요!";
+    }
+    wrongSummary.style.display = "none";
+    quizSession.mode = speedState.dan ? "speed_dan" : "speed_all";
+    quizSession.dan = speedState.dan;
+    showOnly(resultView);
+  }
+
   // Events
   menuBackBtn.addEventListener("click", closeOverlays);
   quizBackBtn.addEventListener("click", closeOverlays);
   resultHomeBtn.addEventListener("click", closeOverlays);
   resultToListBtn.addEventListener("click", closeOverlays);
+  matchBackBtn.addEventListener("click", closeOverlays);
+  speedBackBtn.addEventListener("click", closeOverlays);
 
   tabQuizMode.addEventListener("click", () => setMenuTab("quiz"));
   tabTableMode.addEventListener("click", () => setMenuTab("table"));
+  tabGameMode.addEventListener("click", () => setMenuTab("game"));
+
+  homeMatchBtn.addEventListener("click", () => startMatchGame(null));
+  homeSpeedBtn.addEventListener("click", () => startSpeedGame(null));
+  danMatchBtn.addEventListener("click", () => startMatchGame(selectedDan));
+  danSpeedBtn.addEventListener("click", () => startSpeedGame(selectedDan));
+  matchReplayBtn.addEventListener("click", () => startMatchGame(matchState.dan));
 
   orderShuffleBtn.addEventListener("click", () => {
     quizOrderShuffle = true;
@@ -1640,6 +2095,8 @@
 
   resultRetryBtn.addEventListener("click", () => {
     if (quizSession.mode === "dan") startDanQuiz(quizSession.dan);
+    else if (quizSession.mode === "speed_dan") startSpeedGame(quizSession.dan);
+    else if (quizSession.mode === "speed_all") startSpeedGame(null);
     else startMixedQuiz();
   });
 
